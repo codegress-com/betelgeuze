@@ -1,4 +1,13 @@
-# Development guide
+[Betelgeuze](../README.md) / [Documentation](README.md) / Development
+
+# Develop Betelgeuze
+
+Betelgeuze has three entry points. The CLI creates and tracks projects. The coding-agent skills guide work inside them. The generated starter serves the product preview and stores review notes in PocketBase.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="images/architecture-mobile.svg">
+  <img src="images/architecture.svg" alt="The source repository supplies the CLI, skills, and starter. The generated workspace brings together Next.js, PocketBase, the product specification, and acceptance scenarios." width="100%">
+</picture>
 
 ## Repository layout
 
@@ -23,3 +32,5 @@ The CLI uses Python's standard library. The template pins npm dependencies and t
 `make security-check` runs the npm advisory audit. `make license-check` inspects npm lockfile metadata, including optional and development packages, and flags terms outside the allowlist. Add `LICENSE_FLAGS=--all` to see the full inventory. Review flagged npm packages before redistribution. These commands do not inventory the native PocketBase binary or the browser runtime. PocketBase releases and maintenance information are published on its [upstream repository](https://ganigeorgiev.com/pocketbase/pocketbase).
 
 For CI changes, pin GitHub Actions to commits and leave checkout credentials disabled. Follow the [contribution workflow](../CONTRIBUTING.md) and document skipped checks or operating limits in the PR.
+
+[Documentation](README.md) · [Contributing](../CONTRIBUTING.md) · [Engineering policy](../policies/engineering.md)

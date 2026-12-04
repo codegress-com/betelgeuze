@@ -1,44 +1,39 @@
-# User guide
+[Betelgeuze](../README.md) / [Documentation](README.md) / Prototype workflow
 
-## Create a project in your coding agent
+# Prototype workflow
 
-Clone Betelgeuze, put its `bin/` directory on your PATH, and run `betelgeuze install-skills <agent-skills-directory>`. For Codex you can use `~/.agents/skills`. Start a new agent session so it discovers the installed skills. Invoke skills by name using your host's syntax, for example `$bgx-start` in Codex.
+Use this guide once you have [started a project](quickstart.md#start-your-own-prototype). Each skill prepares an artifact you can review with the agent. Use the same project and update those artifacts when a later decision changes the scope.
 
-| Skill | When to use it | What you get |
+<picture>
+  <source media="(max-width: 600px)" srcset="images/workflow-mobile.svg">
+  <img src="images/workflow.svg" alt="Brief, Design, Prototype, and Review form a loop. Review feedback can reopen an earlier decision." width="100%">
+</picture>
+
+| Invoke in Codex | What you decide with the agent | Where to see the result |
 | --- | --- | --- |
-| `bgx-start` | Describe the need, users, outcome and principal journeys | Confirmed brief, scoped journeys, first FDD |
-| `bgx-design` | Provide brand assets, preferences or an approved visual reference | Shared tokens, a selected composition and responsive visual evidence |
-| `bgx-build` | Try the principal journey and review meaningful interaction states | Working prototype, detailed FDD and acceptance scenarios |
-| `bgx-review` | Gather customer input or refine an existing prototype | Revision-linked notes, decisions, an updated prototype and FDD |
+| `$bgx-start` | What problem to solve and which journey will demonstrate the outcome | `docs/BRIEF.md` and the first `docs/FDD.md` |
+| `$bgx-design` | Which identity, layout, and interaction direction to use | `docs/DESIGN.md` and representative renders |
+| `$bgx-build` | Which behavior to implement and which to simulate for this review | Interactive preview, detailed FDD, and `qa/SCENARIOS.md` |
+| `$bgx-review` | Which notes to apply, defer, or decline | Recorded dispositions, revised preview, specification, and evidence |
 
-Give the agent logos, brand guidelines, type and color references, and the intended preview audience when available. Start with a brief description of the problem and a concrete example of what the reviewer should be able to do. The agent focuses its questions on missing decisions that materially affect the prototype. Compare layout alternatives when there is a real choice in how the user navigates or completes a task.
+## Brief — agree on what the prototype should prove
 
-You can also run `betelgeuze init ../my-preview --name "My preview"` directly. Inside the project, `make install` prepares npm dependencies and the pinned PocketBase binary. `make demo` runs the example review workspace at [localhost](http://127.0.0.1:3000). `make run` uses separate project data. Set `WEB_PORT` and `DB_PORT` on the Make command for a different local port pair.
+Describe the user, their current problem, and one concrete action they should be able to complete. For the work-order example, show how a dispatcher takes one unassigned job and assigns an available technician. Decide which actors, outcomes, and exceptions belong in the first review. Give the agent the context it can reuse, such as a sample form, current terminology, or a source for the business rules. Confirm the brief before moving into design.
 
-## Collect feedback and iterate
+## Design — choose a direction you can review
 
-Open the preview's **Feedback** page. Reviewers sign in, submit a note against a relative application path and revision, and browse the queue for their preview. Maintainers can change the review status and export all feedback as JSON. See [the review workspace guide](../starter/docs/REVIEW-WORKSPACE.md) for controlled sharing and account setup.
+Share logos, typography, brand colors, brand guidelines, and the actual audience for the prototype. Ask to see representative screens with realistic content at a reviewable size. Compare alternatives when they change how a person finds information or completes the journey. Record how the chosen direction handles narrow screens, keyboard use, and meaningful states such as an empty queue or unavailable technician. Record the source of the brand and references, the shared page and component patterns, and the visual evidence in `docs/DESIGN.md`. The generated prototype uses your project's brand.
 
-Import the export from inside the project, or capture a note from a call or other authorized source.
+## Prototype — try the agreed journey
 
-```sh
-betelgeuze feedback import ~/Downloads/betelgeuze-feedback.json
-betelgeuze feedback add "Keep the order filters on return." --route /orders --revision review-03
-betelgeuze feedback list
-```
+Open the preview and complete the journey as a user would. For an assignment flow, check the change in status, the result after reload, and recovery when the technician is unavailable. Use realistic synthetic fixtures. For each simulated integration, check what the reviewer can see and verify that the FDD describes the intended product behavior separately.
 
-Use the listed feedback ID when making a decision. A note applied to the product references a defined `FR-###` in the FDD.
+Use `make verify` for the starter's checks and add project-specific scenarios for your own journeys. Run `betelgeuze check` to validate the links between requirements and acceptance coverage.
 
-```sh
-betelgeuze feedback resolve <id> applied --reference FR-004 --reason "Preserve filters in the list route."
-betelgeuze feedback resolve <id> deferred --reason "The review team will evaluate this in the next round."
-betelgeuze status
-```
+## Review — turn notes into decisions
 
-The preview's **Reviewed** status shows the note has been seen. The project feedback record captures its implementation disposition. Importing the same export again preserves project decisions. Notes can contain customer context. Review the files for confidential or personal information before committing them or sharing an export.
+Give reviewers the revision and the journey to try. Follow [Customer reviews](review.md) to collect and reconcile notes. Ask the agent to update the prototype, FDD, and relevant scenarios together. If a note changes the goal or visual direction, return to that decision with the owner before building the change.
 
-## Hand off a specification
+Use [Implementation handoff](handoff.md) when the preview and the specification describe the same agreed revision.
 
-Keep `docs/BRIEF.md`, `docs/DESIGN.md`, `docs/FDD.md`, and `qa/SCENARIOS.md` together. The FDD describes the desired system in enough detail for a team to implement it independently. Document roles and access, view entry points and actions, field definitions and validation, business rules and states, data lifecycle, integrations, errors, and observable acceptance outcomes. Explicitly describe the intended product behavior for anything simulated in the preview.
-
-Use `betelgeuze check` to verify defined requirement and scenario IDs and their mapping. Review semantic completeness with the decision owner, verify the agreed primary and negative paths, and include the reviewed revision, evidence and open decisions in the handoff.
+[← Quickstart](quickstart.md) · [Customer reviews →](review.md)

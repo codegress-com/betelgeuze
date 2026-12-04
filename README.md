@@ -1,39 +1,36 @@
-<p align="center">
-  <img src="assets/betelgeuze-logo.svg" alt="/betelgeuze" width="640">
-</p>
+<a href="docs/README.md"><img src="docs/images/betelgeuze-cover.svg" alt="Betelgeuze by Codegress" width="100%"></a>
 
-<h1 align="center">betelgeuze</h1>
+# Betelgeuze
 
-Betelgeuze is a design-led workflow for turning a product need into an interactive prototype and an implementation-ready Functional Design Document (FDD). A portable CLI and four coding-agent skills guide discovery, visual design, implementation and customer review.
+**Turn a product idea into a prototype your customer can try.** Betelgeuze helps you clarify the need, agree on a visual direction, build an interactive preview, and turn what you learn into a Functional Design Document (FDD) that an implementation team can work from.
 
-Every prototype starts from the same Next.js, shadcn/ui and PocketBase template. The starter includes a review workspace with persistent, revision-linked feedback. Accepted feedback is reflected in the prototype, functional specification and acceptance scenarios.
+Every project starts from the same **Next.js · shadcn/ui · PocketBase** starter. Four coding-agent skills guide the work. The bundled review workspace lets customers leave feedback against a specific screen and preview revision.
 
-## Quick start
+[**Try the local demo**](docs/quickstart.md#try-the-demo) · [**Start your own prototype**](docs/quickstart.md#start-your-own-prototype) · [**Browse the documentation**](docs/README.md)
 
-Requirements are Git, Make, Python 3.9 or later and Node.js 22 on macOS or Linux. Clone the repository and add its `bin/` directory to the PATH used by your agent.
+## From idea to handoff
 
-```sh
-git clone https://github.com/codegress-com/betelgeuze.git
-cd betelgeuze
-export PATH="$PWD/bin:$PATH"
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/workflow-mobile.svg">
+  <img src="docs/images/workflow.svg" alt="Brief leads to Design, Prototype, and Review. Feedback can reopen an earlier decision." width="100%">
+</picture>
 
-betelgeuze install-skills /path/to/your/agent/skills
-betelgeuze init ../example-preview --name "Example preview"
-cd ../example-preview
-make install
-make demo
-```
+- [Guide an agent through your first prototype](docs/user-guide.md), from the brief to the first review.
+- [Run a customer review](docs/review.md) and turn notes into decisions for the next revision.
+- [Hand off the FDD](docs/handoff.md) with requirements, acceptance criteria, and tested scenarios.
+- [Develop Betelgeuze](docs/development.md) or read the [contribution workflow](CONTRIBUTING.md).
 
-Open [the local preview](http://127.0.0.1:3000). Use `admin@betelgeuze.dev` or `reviewer@betelgeuze.dev` with the local password `betelgeuze-demo`. Start `bgx-start` from your coding agent when you are ready to define your prototype. The skill can prepare the brief inside the directory you just created.
+## See the review workspace
 
-## Documentation
+The starter has a working review queue backed by PocketBase. [Run it locally](docs/quickstart.md#try-the-demo), add a note as a reviewer, then sign in as a maintainer to export it.
 
-- [User guide](docs/user-guide.md)
-- [Development guide](docs/development.md)
-- Review workspace preview ([desktop](docs/images/review-desktop.png), [mobile](docs/images/review-mobile.png))
-- [Sharing and collecting feedback](starter/docs/REVIEW-WORKSPACE.md)
-- [Workflow specification](.betelgeuze/specs/workflow.md)
-- [Engineering policy](policies/engineering.md)
-- [Contributing](CONTRIBUTING.md)
-- [Compact brand mark](assets/betelgeuze-symbol.png)
-- [License](LICENSE)
+<a href="docs/review.md">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/images/review-mobile.png">
+    <img src="docs/images/review-desktop.png" alt="The starter’s feedback workspace with the note path and preview revision." width="100%">
+  </picture>
+</a>
+
+---
+
+[Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT License](LICENSE)
