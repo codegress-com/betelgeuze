@@ -11,7 +11,7 @@ Clone Betelgeuze, put its `bin/` directory on your PATH, and run `betelgeuze ins
 | `bgx-build` | Try the principal journey and review meaningful interaction states | Working prototype, detailed FDD and acceptance scenarios |
 | `bgx-review` | Gather customer input or refine an existing prototype | Revision-linked notes, decisions, an updated prototype and FDD |
 
-Give the agent logos, brand guidelines, type and color references, and the intended preview audience when available. Start with a brief description of the problem and a concrete example of what the reviewer should be able to do. The agent focuses its questions on missing decisions that materially affect the prototype. Compare layout alternatives when there is a real choice in how the user navigates or completes a task.
+Give the agent logos, brand guidelines, type and color references, and the intended preview audience when available. Start with a brief description of the problem and a concrete example of what the reviewer should be able to do. The agent focuses its questions on missing decisions that materially affect the prototype. Compare layout alternatives when there is a real choice in how the user navigates or completes a task. The design record documents brand provenance, reference sources, shared component patterns, responsive behavior, and visual review evidence across the prototype.
 
 You can also run `betelgeuze init ../my-preview --name "My preview"` directly. Inside the project, `make install` prepares npm dependencies and the pinned PocketBase binary. `make demo` runs the example review workspace at [localhost](http://127.0.0.1:3000). `make run` uses separate project data. Set `WEB_PORT` and `DB_PORT` on the Make command for a different local port pair.
 
