@@ -1,0 +1,12 @@
+/node_modules/
+/.next/
+/.next-test/
+/.pocketbase/
+/pb_data/
+/pb_public/
+/test-results/
+/playwright-report/
+/next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+if [ ! -x .pocketbase/pocketbase ]; then
+  printf '%s\n' 'PocketBase is missing. Run make install.' >&2
+  exit 1
+fi
+exec .pocketbase/pocketbase --hooksDir=pb_hooks --migrationsDir=pb_migrations --publicDir=pb_public "$@"
