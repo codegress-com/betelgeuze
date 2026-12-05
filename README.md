@@ -10,14 +10,13 @@ Every prototype starts from the same Next.js, shadcn/ui and PocketBase template.
 
 ## Quick start
 
-Requirements are Git, Make, Python 3.9 or later and Node.js 22 on macOS or Linux. Install the CLI directly from the GitHub repository.
+Requirements are Git, Make, Python 3.9 or later and Node.js 22 on macOS or Linux. Install the CLI directly from the GitHub repository. The repository is private, so Git must have access to it.
 
 ```sh
 npm install --global github:codegress-com/betelgeuze
 # Alternatives:
 # pnpm add --global github:codegress-com/betelgeuze
-# bun add --global github:codegress-com/betelgeuze
-# yarn global add github:codegress-com/betelgeuze  # Yarn Classic
+# yarn global add git+https://github.com/codegress-com/betelgeuze.git  # Yarn Classic
 
 betelgeuze install-skills /path/to/your/agent/skills
 betelgeuze init ../example-preview --name "Example preview"
