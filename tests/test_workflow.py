@@ -67,7 +67,10 @@ class WorkflowTests(unittest.TestCase):
     def test_install_includes_and_preserves_visual_references(self):
         destination = self.root / "skills"
         self.run_cli("install-skills", str(destination))
-        reference = destination / "bgx-design/references/visual-directions/01-meridian.png"
+        library = destination / "bgx-design/references/visual-directions"
+        self.assertEqual(len(list(library.glob("*.png"))), 60)
+        self.assertTrue((library / "index.md").is_file())
+        reference = library / "01-meridian.png"
         self.assertEqual(reference.read_bytes(), (ROOT / "skills/bgx-design/references/visual-directions/01-meridian.png").read_bytes())
         reference.write_bytes(b"local reference")
         self.run_cli("install-skills", str(destination))
