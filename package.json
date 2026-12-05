@@ -22,7 +22,10 @@
     "policies/",
     "assets/",
     "docs/",
-    ".betelgeuze/specs/"
+    ".betelgeuze/specs/",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
   ],
   "engines": {
     "node": ">=22 <23"
