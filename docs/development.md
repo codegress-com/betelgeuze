@@ -29,3 +29,20 @@ Use `npm pack` to inspect and test the distribution. npm omits `.gitignore` from
 `make security-check` runs the npm advisory audit. `make license-check` inspects npm lockfile metadata, including optional and development packages, and flags terms outside the allowlist. Add `LICENSE_FLAGS=--all` to see the full inventory. Review flagged npm packages before redistribution. These commands do not inventory the native PocketBase binary or the browser runtime. PocketBase releases and maintenance information are published on its [upstream repository](https://ganigeorgiev.com/pocketbase/pocketbase).
 
 For CI changes, pin GitHub Actions to commits and leave checkout credentials disabled. Follow the [contribution workflow](../CONTRIBUTING.md) and document skipped checks or operating limits in the PR.
+
+## Publish to npm
+
+This process publishes `@codegress/betelgeuze` to the public npm registry. The GitHub repository is private. Only files included in the npm archive are distributed.
+
+### First release
+
+1. Sign in with an npm account that can publish under `@codegress` and has two-factor authentication enabled. Run `npm login --registry https://registry.npmjs.org/` from the workstation.
+2. Check out the exact version on `main`. Run the repository checks and `npm pack --dry-run --ignore-scripts`. Review the archive contents before the first publication.
+3. Publish the initial version with `npm publish --access public --ignore-scripts`. This creates the package settings where you can configure a trusted publisher.
+4. In the npm package settings under **Trusted publishing**, add GitHub Actions. Use organization `codegress-com`, repository `betelgeuze`, and workflow filename `publish-npm.yml`. Leave the environment field empty and allow direct publishing with `npm publish`.
+
+### Later releases
+
+Bump the version in the repository through a PR. Merge to `main`, then open **Actions → Publish npm package → Run workflow** and select `main`. With **publish** unchecked the workflow only runs verification and previews the publication. Check **publish** to publish the version after those checks pass. The workflow authenticates with npm through GitHub OIDC. Provenance attestations require a public source repository.
+
+[Trusted publishing on npm](https://docs.npmjs.com/trusted-publishers/)

@@ -1,5 +1,6 @@
 name: CI
 on:
+  workflow_call:
   pull_request:
     branches: [main]
   push:
@@ -34,3 +35,5 @@ jobs:
         run: make verify
       - name: Audit npm dependencies
         run: make security-check
+      - name: Preview the npm publication
+        run: npm publish --dry-run --access public --ignore-scripts
