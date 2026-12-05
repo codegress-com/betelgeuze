@@ -144,4 +144,17 @@ def install_skills(destination: Path) -> list[str]:
         except FileExistsError:
             status = "Already installed" if target.read_text(encoding="utf-8") == content else "Preserved existing"
             installed.append(f"{status} {skill.name}")
+        # Install supporting references without replacing local customizations.
+        references = skill / "references"
+        if references.is_dir():
+            for source_file in references.rglob("*"):
+                if not source_file.is_file():
+                    continue
+                target_file = destination / skill.name / "references" / source_file.relative_to(references)
+                target_file.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    with source_file.open("rb") as source_handle, target_file.open("xb") as target_handle:
+                        shutil.copyfileobj(source_handle, target_handle)
+                except FileExistsError:
+                    pass
     return installed

@@ -64,6 +64,15 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(again.count("Already installed "), 3)
         self.assertEqual(skill.read_text(encoding="utf-8"), "Custom instructions\n")
 
+    def test_install_includes_and_preserves_visual_references(self):
+        destination = self.root / "skills"
+        self.run_cli("install-skills", str(destination))
+        reference = destination / "bgx-design/references/visual-directions/01-meridian.png"
+        self.assertEqual(reference.read_bytes(), (ROOT / "skills/bgx-design/references/visual-directions/01-meridian.png").read_bytes())
+        reference.write_bytes(b"local reference")
+        self.run_cli("install-skills", str(destination))
+        self.assertEqual(reference.read_bytes(), b"local reference")
+
     def test_traceability_needs_defined_and_covered_requirements(self):
         self.run_cli("check", expected=1)
         self.populate_specification()

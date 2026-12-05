@@ -4,6 +4,8 @@
 
 Clone Betelgeuze, put its `bin/` directory on your PATH, and run `betelgeuze install-skills <agent-skills-directory>`. For Codex you can use `~/.agents/skills`. Start a new agent session so it discovers the installed skills. Invoke skills by name using your host's syntax, for example `$bgx-start` in Codex.
 
+The design skill includes a [visual direction library](../skills/bgx-design/references/visual-directions/index.md). Browse the screenshots for navigation and composition ideas, then adapt a direction to your product and brand. They are static references, not accessible or responsive implementations. The installer preserves existing local skill files and reference assets; use a fresh destination to install a new version alongside a customized installation.
+
 | Skill | When to use it | What you get |
 | --- | --- | --- |
 | `bgx-start` | Describe the need, users, outcome and principal journeys | Confirmed brief, scoped journeys, first FDD |
