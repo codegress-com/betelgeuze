@@ -10,12 +10,10 @@ Every prototype starts from the same Next.js, shadcn/ui and PocketBase template.
 
 ## Quick start
 
-Requirements are Git, Make, Python 3.9 or later and Node.js 22 on macOS or Linux. Clone the repository and add its `bin/` directory to the PATH used by your agent.
+Requirements are Git, Make, Python 3.9 or later and Node.js 22 on macOS or Linux. Once the package is published, install it with npm. Maintainers with GitHub access can also [install from source](docs/development.md#package-installation).
 
 ```sh
-git clone https://github.com/codegress-com/betelgeuze.git
-cd betelgeuze
-export PATH="$PWD/bin:$PATH"
+npm install --global @codegress/betelgeuze@latest
 
 betelgeuze install-skills /path/to/your/agent/skills
 betelgeuze init ../example-preview --name "Example preview"
