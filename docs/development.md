@@ -18,7 +18,7 @@ The CLI uses Python's standard library. The template pins npm dependencies and t
 
 ## Package installation
 
-The repository root is an npm package containing the Python CLI, skills, policies and starter. Install a release branch directly with `npm install --global github:codegress-com/betelgeuze`. The command still requires Python 3.9 or later. No npm registry release is required for this GitHub installation.
+The repository root is an npm package containing the Python CLI, skills, policies and starter. Install a release branch directly with `npm install --global github:codegress-com/betelgeuze`. The command still requires Python 3.9 or later. No npm registry release is required for this GitHub installation. Git must be authenticated for access to the private repository.
 
 Use `npm pack` to inspect and test the distribution. npm omits `.gitignore` from packages, so `starter/gitignore.template` must match `starter/.gitignore`; project initialization restores the file from the template when needed. Test a packed installation with a temporary npm prefix and initialize a project outside the repository. Publishing a registry release additionally requires ownership of the npm scope.
 
