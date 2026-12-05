@@ -1,0 +1,33 @@
+{
+  "name": "@codegress-com/betelgeuze",
+  "version": "0.1.0",
+  "description": "A design-led workflow for interactive prototypes and functional specifications",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codegress-com/betelgeuze.git"
+  },
+  "homepage": "https://github.com/codegress-com/betelgeuze#readme",
+  "bugs": {
+    "url": "https://github.com/codegress-com/betelgeuze/issues"
+  },
+  "bin": {
+    "betelgeuze": "bin/betelgeuze"
+  },
+  "files": [
+    "betelgeuze/",
+    "bin/",
+    "skills/",
+    "starter/",
+    "policies/",
+    "assets/",
+    "docs/",
+    ".betelgeuze/specs/"
+  ],
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

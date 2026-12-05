@@ -2,7 +2,7 @@
 
 ## Create a project in your coding agent
 
-Clone Betelgeuze, put its `bin/` directory on your PATH, and run `betelgeuze install-skills <agent-skills-directory>`. For Codex you can use `~/.agents/skills`. Start a new agent session so it discovers the installed skills. Invoke skills by name using your host's syntax, for example `$bgx-start` in Codex.
+Install Betelgeuze with `npm install --global github:codegress-com/betelgeuze`, then run `betelgeuze install-skills <agent-skills-directory>`. The CLI requires Python 3.9 or later. Creating and running a prototype also requires Git, Make and Node.js 22 on macOS or Linux. For Codex you can use `~/.agents/skills`. Alternatively, use `pnpm add --global github:codegress-com/betelgeuze`, `bun add --global github:codegress-com/betelgeuze`, or `yarn global add github:codegress-com/betelgeuze` with Yarn Classic. Ensure the package manager's global executable directory is on your PATH. Start a new agent session so it discovers the installed skills. Invoke skills by name using your host's syntax, for example `$bgx-start` in Codex.
 
 | Skill | When to use it | What you get |
 | --- | --- | --- |
