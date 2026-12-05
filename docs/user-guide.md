@@ -10,9 +10,11 @@
 
 Use `$bgx-start` to agree on the problem, who has it, and which journey the prototype should prove. In the work-order example, a dispatcher assigns an unassigned job to an available technician. Share existing terminology, rules, and source material. Confirm the scope in `docs/BRIEF.md` and check that the first `docs/FDD.md` reflects it.
 
+Provide available logos, brand guidelines, type and color references, and the intended preview audience. The agent focuses its questions on missing decisions that materially affect the prototype.
+
 ## Design
 
-Use `$bgx-design` to turn brand assets and approved references into representative screens. Compare directions when they change how a person finds information or completes the journey. Check narrow screens, keyboard operation, and states such as an empty queue. Record the sources, shared components, decisions, and visual evidence in `docs/DESIGN.md`.
+Use `$bgx-design` to turn brand assets and approved references into representative screens. Compare directions when they change how a person finds information or completes the journey. Check narrow screens, keyboard operation, and states such as an empty queue. Record brand provenance, reference sources, shared components, responsive behavior, decisions, and visual evidence in `docs/DESIGN.md`.
 
 ## Prototype
 
