@@ -4,11 +4,6 @@
 
 Betelgeuze has three entry points. The CLI creates and tracks projects. The coding-agent skills guide work inside them. The generated starter serves the product preview and stores review notes in PocketBase.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="images/architecture-mobile.svg">
-  <img src="images/architecture.svg" alt="The source repository supplies the CLI, skills, and starter. The generated workspace brings together Next.js, PocketBase, the product specification, and acceptance scenarios." width="100%">
-</picture>
-
 ## Repository layout
 
 | Path | Responsibility |

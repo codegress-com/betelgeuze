@@ -4,10 +4,7 @@
 
 Use this guide once you have [started a project](quickstart.md#start-your-own-prototype). Each skill prepares an artifact you can review with the agent. Use the same project and update those artifacts when a later decision changes the scope.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="images/workflow-mobile.svg">
-  <img src="images/workflow.svg" alt="Brief, Design, Prototype, and Review form a loop. Review feedback can reopen an earlier decision." width="100%">
-</picture>
+![Brief leads to Design, Prototype, and Review. Review feedback can reopen the brief or design.](images/workflow.svg)
 
 | Invoke in Codex | What you decide with the agent | Where to see the result |
 | --- | --- | --- |

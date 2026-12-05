@@ -1,32 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 287" width="960" height="287" role="img" aria-label="Brief, Design, Prototype, and Review form an iterative workflow">
-<title>Brief, Design, Prototype, and Review form an iterative workflow</title>
-<defs>
-<marker id="a-acc_line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-<path d="M 0 0 L 10 5 L 0 10 z" fill="#FF9F3F"/>
-</marker>
-</defs>
-<rect width="960" height="287" fill="#08021A"/>
-<rect x="26.0" y="72.0" width="203.0" height="108.0" rx="10" fill="#190D2C" stroke="#513C70" stroke-width="1.3"/>
-<text x="43.0" y="106.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="23" fill="#FFF8F0" font-weight="700" text-anchor="start">Brief</text>
-<text x="43.0" y="136.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" fill="#D2C7E0" font-weight="400" text-anchor="start">Agree on</text>
-<text x="43.0" y="158.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" fill="#D2C7E0" font-weight="400" text-anchor="start">the journey</text>
-<path d="M 233.0 126.0 L 256.0 126.0" fill="none" stroke="#FF9F3F" stroke-width="1.7" marker-end="url(#a-acc_line)"/>
-<rect x="261.0" y="72.0" width="203.0" height="108.0" rx="10" fill="#190D2C" stroke="#513C70" stroke-width="1.3"/>
-<text x="278.0" y="106.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="23" fill="#FFF8F0" font-weight="700" text-anchor="start">Design</text>
-<text x="278.0" y="136.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" fill="#D2C7E0" font-weight="400" text-anchor="start">Choose a visual</text>
-<text x="278.0" y="158.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" fill="#D2C7E0" font-weight="400" text-anchor="start">direction</text>
-<path d="M 468.0 126.0 L 491.0 126.0" fill="none" stroke="#FF9F3F" stroke-width="1.7" marker-end="url(#a-acc_line)"/>
-<rect x="496.0" y="72.0" width="203.0" height="108.0" rx="10" fill="#190D2C" stroke="#513C70" stroke-width="1.3"/>
-<text x="513.0" y="106.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="23" fill="#FFF8F0" font-weight="700" text-anchor="start">Prototype</text>
-<text x="513.0" y="136.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" fill="#D2C7E0" font-weight="400" text-anchor="start">Build a preview</text>
-<text x="513.0" y="158.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" fill="#D2C7E0" font-weight="400" text-anchor="start">Update the FDD</text>
-<path d="M 703.0 126.0 L 726.0 126.0" fill="none" stroke="#FF9F3F" stroke-width="1.7" marker-end="url(#a-acc_line)"/>
-<rect x="731.0" y="72.0" width="203.0" height="108.0" rx="10" fill="#190D2C" stroke="#513C70" stroke-width="1.3"/>
-<text x="748.0" y="106.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="23" fill="#FFF8F0" font-weight="700" text-anchor="start">Review</text>
-<text x="748.0" y="136.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" fill="#D2C7E0" font-weight="400" text-anchor="start">Test with customers</text>
-<text x="748.0" y="158.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" fill="#D2C7E0" font-weight="400" text-anchor="start">and decide</text>
-<path d="M26 45 l12.24 -17 h5 l-12.24 17 Z" fill="#FF9F3F" stroke="none" stroke-width="1.3"/>
-<text x="52.0" y="45.0" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="17" fill="#D2C7E0" font-weight="600" text-anchor="start">THE PROTOTYPE WORKFLOW</text>
-<path d="M833 184 V210 Q833 220 823 220 H138 Q128 220 128 210 V185" fill="none" stroke="#FF9F3F" stroke-width="1.6" stroke-dasharray="5 6" marker-end="url(#a-acc_line)"/>
-<text x="480.0" y="254.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" fill="#D2C7E0" font-weight="400" text-anchor="middle">Feedback can reopen an earlier decision</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="232" viewBox="0 0 520 232" role="img" aria-labelledby="title description">
+  <title id="title">Betelgeuze prototype workflow</title>
+  <desc id="description">Agree on the brief, choose a design, build the prototype, and review it with customers. Feedback can reopen the scope or design.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#FF9F3F"/>
+    </marker>
+  </defs>
+  <rect width="520" height="232" rx="8" fill="#08021A"/>
+  <g fill="#191228" stroke="#554765" stroke-width="1.5">
+    <rect x="20" y="20" width="205" height="76" rx="8"/>
+    <rect x="295" y="20" width="205" height="76" rx="8"/>
+    <rect x="295" y="136" width="205" height="76" rx="8"/>
+    <rect x="20" y="136" width="205" height="76" rx="8"/>
+  </g>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <g fill="#FF9F3F" font-size="24" font-weight="650">
+      <text x="36" y="51">Brief</text>
+      <text x="311" y="51">Design</text>
+    </g>
+    <g fill="#FFF8F0" font-size="24" font-weight="650">
+      <text x="311" y="167">Prototype</text>
+      <text x="36" y="167">Review</text>
+    </g>
+    <g fill="#D2C7E0" font-size="18">
+      <text x="36" y="77">Agree on scope</text>
+      <text x="311" y="77">Choose a direction</text>
+      <text x="311" y="193">Build the preview</text>
+      <text x="36" y="193">Test with customers</text>
+    </g>
+    <text x="137" y="121" fill="#D2C7E0" font-size="16">Revisit if needed</text>
+  </g>
+  <g fill="none" stroke="#FF9F3F" stroke-width="2.2" marker-end="url(#arrow)">
+    <path d="M231 58H288"/>
+    <path d="M397 102V129"/>
+    <path d="M289 174H232"/>
+    <path d="M123 130V103" stroke-dasharray="3 4"/>
+  </g>
 </svg>

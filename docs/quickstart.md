@@ -28,11 +28,6 @@ make doctor
 4. Reload. The note should still appear in the queue with **Revision local**.
 5. Sign out and sign in as `admin@betelgeuze.dev` with the same local password. Use **Mark as reviewed** on your note and **Export JSON** to download the queue.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="images/review-mobile.png">
-  <img src="images/review-desktop.png" alt="The starter’s feedback workspace with the note path and preview revision." width="100%">
-</picture>
-
 Press **Ctrl+C** in the terminal to stop the demo. Demo notes and synthetic fixtures persist under `starter/.pocketbase/demo-data/`. The demo accounts and password are for loopback use. Follow the [private preview setup](../starter/docs/REVIEW-WORKSPACE.md#prepare-a-private-preview) before inviting customers.
 
 ## Start your own prototype

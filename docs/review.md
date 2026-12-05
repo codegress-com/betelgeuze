@@ -4,11 +4,6 @@
 
 Give reviewers one journey to try, the preview URL, and the revision you want feedback on. Use the same revision in the invitation, preview build, and evidence log.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="images/feedback-flow-mobile.svg">
-  <img src="images/feedback-flow.svg" alt="Reviewers submit a note to the preview. The maintainer exports it and reconciles it in the project against the FDD and acceptance scenarios." width="100%">
-</picture>
-
 ## Invite a reviewer
 
 1. Set up a [private preview](../starter/docs/REVIEW-WORKSPACE.md#prepare-a-private-preview) and assign verified accounts. Use a separate preview and feedback database for each group that may see the same notes.
@@ -21,17 +16,7 @@ A reviewer opens **Feedback**, selects **Add feedback**, enters what they would 
 
 A maintainer can filter by text or status, select **Mark as reviewed** or **Reopen**, and export the complete queue with **Export JSON**.
 
-<details>
-<summary>See the feedback workspace on desktop and mobile</summary>
-
-[Desktop queue](images/review-desktop.png) · [Mobile feedback form](images/review-mobile.png)
-
-<picture>
-  <source media="(max-width: 600px)" srcset="images/review-mobile.png">
-  <img src="images/review-desktop.png" alt="The feedback workspace shows the path and revision associated with a note." width="100%">
-</picture>
-
-</details>
+See the [desktop review queue](images/review-desktop.png) and the [mobile feedback form](images/review-mobile.png).
 
 ## Reconcile a review round
 
