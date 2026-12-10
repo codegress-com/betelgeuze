@@ -4,6 +4,8 @@
 
 [Start a project](quickstart.md#start-your-own-prototype), then invoke these skills in your coding agent. The examples use Codex syntax.
 
+The design skill includes a [visual direction library](../skills/bgx-design/references/visual-directions/index.md). Browse the screenshots for navigation and composition ideas, then adapt a direction to your product and brand. They are static references, not accessible or responsive implementations. The installer preserves existing local skill files and reference assets; use a fresh destination to install a new version alongside a customized installation.
+
 ![Brief leads to Design, Prototype, and Review. Review feedback can reopen the brief or design.](images/workflow.svg)
 
 ## Brief

@@ -66,6 +66,18 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(again.count("Already installed "), 3)
         self.assertEqual(skill.read_text(encoding="utf-8"), "Custom instructions\n")
 
+    def test_install_includes_and_preserves_visual_references(self):
+        destination = self.root / "skills"
+        self.run_cli("install-skills", str(destination))
+        library = destination / "bgx-design/references/visual-directions"
+        self.assertEqual(len(list(library.glob("*.png"))), 60)
+        self.assertTrue((library / "index.md").is_file())
+        reference = library / "01-meridian.png"
+        self.assertEqual(reference.read_bytes(), (ROOT / "skills/bgx-design/references/visual-directions/01-meridian.png").read_bytes())
+        reference.write_bytes(b"local reference")
+        self.run_cli("install-skills", str(destination))
+        self.assertEqual(reference.read_bytes(), b"local reference")
+
     def test_npm_package_installs_and_scaffolds_with_gitignore(self):
         pack = subprocess.run(
             ["npm", "pack", "--silent", "--pack-destination", str(self.root)],

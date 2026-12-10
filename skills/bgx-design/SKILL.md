@@ -7,6 +7,8 @@ Read the brief, FDD, project design record, supplied brand assets, explicit visu
 
 ## Visual authority and benchmarking
 
+For visual exploration, inspect the [visual direction library](references/visual-directions/index.md) and relevant images. Use them as starting points for navigation, composition and palette, adapting them to the product, tasks and supplied brand. Do not copy fictional names, content or logos. Record the chosen influences and adapt them consistently across desktop and mobile.
+
 Use explicit user requirements and named visual references together with the supplied brand. Inspect official assets and guidelines and record source, correct logo variants, colors, typography, and usage constraints. Preserve the logo and clear space. Distinguish derived interpretations from verified brand rules. A reference can inform layout while the brand controls identity. Ask only when an important conflict cannot be resolved from the user's intent.
 
 Inspect three to five current rendered interfaces or screenshots appropriate to the screen archetypes. Prefer established design-system and production application examples and use galleries as supplementary inspiration. Capture each source URL and identify concrete principles worth adopting and details to avoid. Research for the product domain informs tasks and terminology. Use aesthetic ideas from a competitor only when the user explicitly names it as a visual reference. Do not copy proprietary branding or a distinctive interface wholesale.
