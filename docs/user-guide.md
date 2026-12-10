@@ -2,7 +2,7 @@
 
 ## Create a project in your coding agent
 
-Install Betelgeuze with `npm install --global github:codegress-com/betelgeuze`, then run `betelgeuze install-skills <agent-skills-directory>`. The CLI requires Python 3.9 or later. Creating and running a prototype also requires Git, Make and Node.js 22 on macOS or Linux. For Codex you can use `~/.agents/skills`. Alternatively, use `pnpm add --global github:codegress-com/betelgeuze` or `yarn global add git+https://github.com/codegress-com/betelgeuze.git` with Yarn Classic. Git must be authenticated for access to the private repository. Bun can install a locally packed npm archive, but its direct GitHub archive download does not have access to this private repository. Ensure the package manager's global executable directory is on your PATH. Start a new agent session so it discovers the installed skills. Invoke skills by name using your host's syntax, for example `$bgx-start` in Codex.
+Once the npm package is published, install it with `npm install --global @codegress/betelgeuze@latest`. If you have GitHub access, you can also [install from source](development.md#package-installation). Run `betelgeuze install-skills <agent-skills-directory>` and start a fresh agent session. The CLI requires Python 3.9 or later. Creating and running a prototype also requires Git, Make and Node.js 22 on macOS or Linux. Use your agent's skill picker or invoke the skill with its mention syntax, such as `$bgx-start`.
 
 | Skill | When to use it | What you get |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Install Betelgeuze with `npm install --global github:codegress-com/betelgeuze`, 
 | `bgx-build` | Try the principal journey and review meaningful interaction states | Working prototype, detailed FDD and acceptance scenarios |
 | `bgx-review` | Gather customer input or refine an existing prototype | Revision-linked notes, decisions, an updated prototype and FDD |
 
-Give the agent logos, brand guidelines, type and color references, and the intended preview audience when available. Start with a brief description of the problem and a concrete example of what the reviewer should be able to do. The agent focuses its questions on missing decisions that materially affect the prototype. Compare layout alternatives when there is a real choice in how the user navigates or completes a task.
+Give the agent logos, brand guidelines, type and color references, and the intended preview audience when available. Start with a brief description of the problem and a concrete example of what the reviewer should be able to do. The agent focuses its questions on missing decisions that materially affect the prototype. Compare layout alternatives when there is a real choice in how the user navigates or completes a task. The design record documents brand provenance, reference sources, shared component patterns, responsive behavior, and visual review evidence across the prototype.
 
 You can also run `betelgeuze init ../my-preview --name "My preview"` directly. Inside the project, `make install` prepares npm dependencies and the pinned PocketBase binary. `make demo` runs the example review workspace at [localhost](http://127.0.0.1:3000). `make run` uses separate project data. Set `WEB_PORT` and `DB_PORT` on the Make command for a different local port pair.
 
