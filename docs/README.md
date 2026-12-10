@@ -3,7 +3,7 @@
 # Documentation
 
 - [Quickstart](quickstart.md) covers setup, the demo, and creating a prototype.
-- [Beginner walkthrough](getting-started.md) follows a meeting room example from preview to handoff.
+- [Step-by-step tutorial in English](tutorial/README.md) · [Podrobný návod v češtině](tutorial/cs.md). Follow a live school fair project from installation through design, feedback, and handoff.
 - [Prototype workflow](user-guide.md) explains what to decide at each stage and where the agent records it.
 - [Customer reviews](review.md) covers collecting feedback and reconciling notes. Use [private preview setup](../starter/docs/REVIEW-WORKSPACE.md#prepare-a-private-preview) to provision customer access.
 - [Implementation handoff](handoff.md) includes a worked example that links an FDD requirement to its acceptance scenario.
