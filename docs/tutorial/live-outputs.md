@@ -201,6 +201,8 @@ Byla opravena hydration chyba: lokální data se načítají až po prvním stej
 - Nejsou zapojené platby, notifikace, účty rodičů ani školní systémy.
 ``````
 
+![Transcript view of the handoff reply identifying the local tag and prototype source revision](images/live-handoff-chat.webp)
+
 ## Feedback decision · Rozhodnutí o připomínce
 
 ```json
