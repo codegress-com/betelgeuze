@@ -32,10 +32,10 @@ Press **Ctrl+C** in the terminal to stop the demo. Demo notes and synthetic fixt
 
 ## Start your own prototype
 
-1. From the Betelgeuze checkout, make the CLI available and install the four skills. This example uses the Codex skills directory. For another host, use its configured skills directory and invocation syntax.
+1. Make the CLI available and install the four skills. This example uses the Codex skills directory. For another host, use its configured skills directory and invocation syntax. If you have not installed the CLI globally, add the checkout's `bin/` directory to your PATH as shown below. Alternatively, once published, install it with `npm install --global @codegress/betelgeuze@latest`; with GitHub access, [install from the repository](development.md#package-installation). Start a fresh agent session after installing the skills.
 
    ```sh
-   export PATH="$PWD/bin:$PATH"
+   export PATH="$PWD/bin:$PATH" # For a checkout; omit for a global installation.
    betelgeuze --version
    betelgeuze install-skills "$HOME/.agents/skills"
    ```
