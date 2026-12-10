@@ -2,6 +2,8 @@
 
 # Design the volunteer rota for a school fair
 
+[Read the detailed walkthrough with the actual decisions, failures, and output for every phase](workbook.md)
+
 Follow a live Betelgeuze session from a new project folder. I played a school fair organizer and answered questions one at a time. The dialogue below translates the Czech session. The original conversation is linked above.
 
 **In this tutorial**

@@ -1,5 +1,7 @@
 # Jarmark spolu · English translation of the conversation
 
+[Detailed English walkthrough](workbook.md)
+
 [English tutorial](README.md) · [Original Czech exchange](chat-log.md)
 
 This translates the prompts and final replies from the live session. Paths are abbreviated. The exchange reflects what the assistant said at each step, including advice corrected later in the session.
