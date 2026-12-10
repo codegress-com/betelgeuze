@@ -1,4 +1,8 @@
-# Development guide
+[Betelgeuze](../README.md) / [Documentation](README.md) / Development
+
+# Develop Betelgeuze
+
+Betelgeuze has three entry points. The CLI creates and tracks projects. The coding-agent skills guide work inside them. The generated starter serves the product preview and stores review notes in PocketBase.
 
 ## Repository layout
 
@@ -46,3 +50,5 @@ This process publishes `@codegress/betelgeuze` to the public npm registry. The G
 Bump the version in the repository through a PR. Merge to `main`, then open **Actions → Publish npm package → Run workflow** and select `main`. With **publish** unchecked the workflow only runs verification and previews the publication. Check **publish** to publish the version after those checks pass. The workflow authenticates with npm through GitHub OIDC. Provenance attestations require a public source repository.
 
 [Trusted publishing on npm](https://docs.npmjs.com/trusted-publishers/)
+
+[Documentation](README.md) · [Contributing](../CONTRIBUTING.md) · [Engineering policy](../policies/engineering.md)

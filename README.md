@@ -1,37 +1,15 @@
-<p align="center">
-  <img src="assets/betelgeuze-logo.svg" alt="/betelgeuze" width="640">
-</p>
+<img src="assets/betelgeuze-symbol.png" alt="" width="56" height="56" align="right">
 
-<h1 align="center">betelgeuze</h1>
+# Betelgeuze
 
-Betelgeuze is a design-led workflow for turning a product need into an interactive prototype and an implementation-ready Functional Design Document (FDD). A portable CLI and four coding-agent skills guide discovery, visual design, implementation and customer review.
+Betelgeuze guides your coding agent from a product idea to an interactive prototype. Try the design with customers, collect feedback by revision, and capture the agreed behavior in a Functional Design Document (FDD).
 
-Every prototype starts from the same Next.js, shadcn/ui and PocketBase template. The starter includes a review workspace with persistent, revision-linked feedback. Accepted feedback is reflected in the prototype, functional specification and acceptance scenarios.
+**[Set up Betelgeuze](docs/quickstart.md#before-you-start)**
 
-## Quick start
+After the npm package is published, install it with `npm install --global @codegress/betelgeuze@latest`. With GitHub access, you can [install directly from the repository](docs/development.md#package-installation).
 
-Requirements are Git, Make, Python 3.9 or later and Node.js 22 on macOS or Linux. Once the package is published, install it with npm. Maintainers with GitHub access can also [install from source](docs/development.md#package-installation).
+- **Try the demo.** [Submit and export a review note](docs/quickstart.md#try-the-demo).
+- **Create a prototype.** [Start with Next.js, shadcn/ui, and PocketBase](docs/quickstart.md#start-your-own-prototype).
+- **Review a prototype.** [Collect feedback and plan the next revision](docs/review.md).
 
-```sh
-npm install --global @codegress/betelgeuze@latest
-
-betelgeuze install-skills /path/to/your/agent/skills
-betelgeuze init ../example-preview --name "Example preview"
-cd ../example-preview
-make install
-make demo
-```
-
-Open [the local preview](http://127.0.0.1:3000). Use `admin@betelgeuze.dev` or `reviewer@betelgeuze.dev` with the local password `betelgeuze-demo`. Start `bgx-start` from your coding agent when you are ready to define your prototype. The skill can prepare the brief inside the directory you just created.
-
-## Documentation
-
-- [User guide](docs/user-guide.md)
-- [Development guide](docs/development.md)
-- Review workspace preview ([desktop](docs/images/review-desktop.png), [mobile](docs/images/review-mobile.png))
-- [Sharing and collecting feedback](starter/docs/REVIEW-WORKSPACE.md)
-- [Workflow specification](.betelgeuze/specs/workflow.md)
-- [Engineering policy](policies/engineering.md)
-- [Contributing](CONTRIBUTING.md)
-- [Compact brand mark](assets/betelgeuze-symbol.png)
-- [License](LICENSE)
+[Documentation](docs/README.md) · [Workflow](docs/user-guide.md) · [Development](docs/development.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT License](LICENSE)

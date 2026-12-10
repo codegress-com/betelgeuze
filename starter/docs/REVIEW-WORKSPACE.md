@@ -1,30 +1,47 @@
-# Review workspace
+[Workspace README](../README.md) / Review workspace
 
-## Local preview
+# Share a review workspace
 
-Run `make install`, then `make demo` to open a workspace with synthetic feedback or `make run` to start with an empty feedback queue. Both listen on loopback and keep their databases in separate directories under `.pocketbase/`. The demo accounts are created on first use and existing records are preserved.
+Use the local demo to try the workflow. Use a fresh data directory, individual accounts, and HTTPS when you share a preview with customers.
+
+## Try a local review
+
+Run `make install`, then `make demo` to open the starter with synthetic notes. Use `make run` for a separate, initially empty queue. Both runners listen on loopback and preserve their own databases under `.pocketbase/`.
 
 | Role | Email | Local password |
 | --- | --- | --- |
-| PocketBase administrator and preview maintainer | `admin@betelgeuze.dev` | `betelgeuze-demo` |
 | Preview reviewer | `reviewer@betelgeuze.dev` | `betelgeuze-demo` |
+| Preview maintainer and local PocketBase administrator | `admin@betelgeuze.dev` | `betelgeuze-demo` |
 
-Open the [preview](http://127.0.0.1:3000) or the [PocketBase dashboard](http://127.0.0.1:8090/_/). The administrator and maintainer are separate PocketBase records with the same local credentials. A preview account never receives a superuser token through the preview.
+Open the [feedback page](http://127.0.0.1:3000/feedback) or the [PocketBase dashboard](http://127.0.0.1:8090/_/). The preview maintainer and PocketBase superuser are separate accounts that share the local credentials. The preview authenticates against the `reviewers` collection.
 
-A reviewer opens **Feedback**, adds a note, enters the affected relative path, and submits. Each note stores the build revision and is available to the members of that preview workspace. The maintainer can filter notes by text or status, mark them as reviewed, reopen them, and export the complete queue. Original note text, path and revision stay fixed.
+| Action | Reviewer | Maintainer |
+| --- | --- | --- |
+| Submit feedback and read the shared queue | Yes | Yes |
+| Mark a note as reviewed or reopen it | — | Yes |
+| Export the entire queue as JSON | — | Yes |
 
-## Private customer preview
+Each note keeps the original text, path, and revision. Use the same preview for people authorized to see the same notes.
 
-Use a fresh PocketBase data directory for each customer or group allowed to see the same notes. The local runners seed well-known credentials, so use the commands below for a clean hosted preview. Provision the first PocketBase superuser from a private loopback session and create verified records in the `reviewers` collection. Assign `reviewer` to customer accounts and `maintainer` to the person who will export and reconcile notes. Give each person a unique password through an appropriate confidential channel.
+## Prepare a private preview
 
-Run the PocketBase server behind your HTTPS proxy. Restrict its admin dashboard to the project maintainers' network. Keep the data directory persistent and private. Example upstream commands for a preview at `https://preview.example.com` with a separate PocketBase origin:
+### Provision PocketBase
+
+Use a fresh persistent database for each customer or group. Run `make install` from the generated project to install the pinned dependencies and binary. The local demo and run commands seed well-known credentials, so use the PocketBase wrapper directly for the hosted database.
 
 ```sh
+./scripts/pocketbase --dir=/var/lib/my-preview/pb_data --automigrate=false migrate up
 ./scripts/pocketbase --dir=/var/lib/my-preview/pb_data --automigrate=false serve \
   --http=127.0.0.1:8090 --origins=https://preview.example.com
 ```
 
-Set the customer-facing PocketBase HTTPS origin and a short revision ID before building Next.js. The browser uses that PocketBase URL directly. Keep superuser credentials outside the Next.js environment.
+Open the dashboard through a private loopback session and provision the first PocketBase superuser. In **reviewers**, create a record with its own email and password for each participant, mark it **verified**, and assign `reviewer` or `maintainer` under **role**. Send individual credentials through an appropriate confidential channel.
+
+Keep the data directory private and backed up. Expose the PocketBase API through an HTTPS proxy, and restrict dashboard access to maintainers. If the generated product routes also require private access, configure that access on the preview host before sharing.
+
+### Build and serve the preview
+
+Set the customer-facing PocketBase HTTPS origin and a revision identifier before building Next.js. The browser uses that PocketBase URL directly. Keep superuser credentials outside the Next.js environment.
 
 ```sh
 NEXT_PUBLIC_POCKETBASE_URL=https://preview-data.example.com \
@@ -32,14 +49,18 @@ NEXT_PUBLIC_BETELGEUZE_REVISION=review-03 npm run build
 npm run start -- --hostname 127.0.0.1 --port 3000
 ```
 
-After a revision deploy, use a reviewer account to submit a test note, reload it, and confirm the expected path and revision. If the note list is empty or sign-in fails, check the deployed browser URL, CORS origin, the verified flag and the target PocketBase database.
+Put the preview behind its own HTTPS proxy at the origin allowed by PocketBase, here `https://preview.example.com`. Before inviting users, sign in with a reviewer account, submit a test note, reload, and confirm the expected path and revision. Then confirm that a maintainer can export the note.
 
-## Move notes into the specification
+| Symptom | Check |
+| --- | --- |
+| Sign-in fails | Check the account's password, verified flag, and target PocketBase database. |
+| The browser blocks the request | Check the browser-facing PocketBase URL, HTTPS, and allowed preview origin. |
+| A note has the wrong revision | Set `NEXT_PUBLIC_BETELGEUZE_REVISION` for the intended build and redeploy it. |
 
-Use **Export JSON** as a maintainer. From the project root, run `betelgeuze feedback import /path/to/betelgeuze-feedback.json`. Store the disposition of each note with `betelgeuze feedback resolve`. The app's reviewed status is independent of the product decision. An applied note references the linked functional requirement.
+## Connect product screens and export decisions
 
-Use `app/` for the product's routes and keep the reusable `components/ui/` primitives and the design tokens in `app/globals.css`. The starter owns `/feedback`. You can replace the overview with your principal journey, then link to `/feedback` from the relevant screens. Pass the URL-encoded relative path in the `path` query parameter to prefill the form, for example `/feedback?path=%2Forders`. Keep the feedback package and product behaviors documented in the FDD and scenario log.
+Build product routes in `app/`. Keep the reusable controls in `components/ui/` and design tokens in `app/globals.css`. Link reviewers to `/feedback` from the screens they should review. For example, `/feedback?path=%2Forders` prefills `/orders`.
 
-- [PocketBase documentation](https://pocketbase.io/docs/)
-- [PocketBase access rules](https://pocketbase.io/docs/api-rules-and-filters/)
-- [Next.js environment variables](https://nextjs.org/docs/app/guides/environment-variables)
+As a maintainer, use **Export JSON**. From the project root, run `betelgeuze feedback import /path/to/betelgeuze-feedback.json`. Use `betelgeuze feedback list` to find the note and `betelgeuze feedback resolve` to record the product decision. An applied note needs a defined `FR-###` heading in the project's FDD. Update the preview, FDD, and scenario log in the same revision.
+
+[PocketBase documentation](https://pocketbase.io/docs/) · [PocketBase access rules](https://pocketbase.io/docs/api-rules-and-filters/) · [Next.js environment variables](https://nextjs.org/docs/app/guides/environment-variables)
