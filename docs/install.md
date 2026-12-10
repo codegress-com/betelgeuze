@@ -1,6 +1,6 @@
 # Install Betelgeuze
 
-[Home](../README.md) · [First preview](getting-started.md#try-the-sample-preview) · [Troubleshooting](troubleshooting.md)
+[Home](../README.md) · [First preview](quickstart.md#try-the-demo) · [Troubleshooting](troubleshooting.md)
 
 Betelgeuze installs a `betelgeuze` command for your terminal and four `bgx-*` skills for a local AI coding assistant. The skills guide the assistant through your brief, design, build, and review.
 
@@ -52,4 +52,4 @@ Restart the assistant and open a fresh local session. Look for `bgx-start` in th
 
 Repeat the npm install command to update the CLI. The `install-skills` command preserves existing files, including locally customized skills, instead of replacing them. To use updated skills, install to a fresh skill directory and configure your assistant to use it, or compare the installed files with the new package and update them deliberately. Restart the assistant after updating skills.
 
-[Open the sample preview](getting-started.md#try-the-sample-preview) · [Create your own prototype](getting-started.md#create-your-own-prototype)
+[Open the sample preview](quickstart.md#try-the-demo) · [Create your own prototype](tutorial/README.md)

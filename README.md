@@ -1,22 +1,19 @@
-![Betelgeuze wordmark beside a red-orange star](docs/images/betelgeuze-hero.webp)
-
 # Betelgeuze
 
-Turn an idea into a prototype people can click through and a guide a team can build from. Describe what you want in your own words, choose how it should look, and collect feedback from people trying it. Betelgeuze helps your AI coding assistant keep the prototype and its written requirements in sync.
+Turn an idea into a prototype people can try and a specification a team can build from. Describe the problem in your own words, choose a design, and use real review notes to improve the prototype and its written requirements together.
 
-## Get started
+## Follow the tutorial
 
-1. [Install Betelgeuze and connect your assistant](docs/install.md).
-2. [Open a sample preview](docs/getting-started.md#try-the-sample-preview). Sign in locally and leave a practice note.
-3. [Make your own prototype](docs/getting-started.md#create-your-own-prototype). Follow a meeting room example from idea to feedback and handoff.
+**[English](docs/tutorial/README.md) · [Česky](docs/tutorial/cs.md)**
 
-![Desktop review workspace showing feedback, status, and an export action](docs/images/review-desktop.png)
+Create a volunteer scheduling prototype for a food pantry. You'll install Betelgeuze, test a volunteer sign-up and coordinator view, then work through a real review note and handoff. The tutorial includes messages you can paste and screenshots of the states you'll check.
 
-[See the mobile review workspace](docs/images/review-mobile.png)
+## Find a specific step
 
-## Find help
+- [Install or update Betelgeuze](docs/install.md)
+- [Try the bundled feedback demo](docs/quickstart.md#try-the-demo)
+- [Set up a private review and invite reviewers](starter/docs/REVIEW-WORKSPACE.md#prepare-a-private-preview)
+- [Fix a setup or preview problem](docs/troubleshooting.md)
+- [Browse workflow, CLI, feedback, and handoff references](docs/README.md)
 
-- [Troubleshoot installation and preview problems](docs/troubleshooting.md)
-- [Set up a review workspace for invited reviewers](starter/docs/REVIEW-WORKSPACE.md)
-- [Report a problem or suggest an improvement](CONTRIBUTING.md)
-- [Documentation index](docs/README.md) · [Workflow guide](docs/user-guide.md) · [Developer documentation](docs/development.md) · [MIT license](LICENSE)
+[Developer documentation](docs/development.md) · [Report an issue](CONTRIBUTING.md) · [MIT license](LICENSE)
