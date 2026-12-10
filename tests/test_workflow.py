@@ -42,6 +42,8 @@ class WorkflowTests(unittest.TestCase):
 
     def test_scaffold_and_progress_from_nested_directory(self):
         self.assertTrue((self.project / "package-lock.json").is_file())
+        self.assertEqual((self.project / ".gitignore").read_text(), (ROOT / "starter/gitignore.template").read_text())
+        self.assertFalse((self.project / "gitignore.template").exists())
         self.assertTrue((self.project / "components/ui/button.tsx").is_file())
         self.assertTrue((self.project / "pb_migrations/1760000000_create_feedback.js").is_file())
         self.assertFalse((self.project / "node_modules").exists())
@@ -75,6 +77,37 @@ class WorkflowTests(unittest.TestCase):
         reference.write_bytes(b"local reference")
         self.run_cli("install-skills", str(destination))
         self.assertEqual(reference.read_bytes(), b"local reference")
+
+    def test_npm_package_installs_and_scaffolds_with_gitignore(self):
+        pack = subprocess.run(
+            ["npm", "pack", "--silent", "--pack-destination", str(self.root)],
+            cwd=ROOT, text=True, capture_output=True, check=True,
+        )
+        archive = self.root / pack.stdout.strip()
+        prefix = self.root / "npm-prefix"
+        subprocess.run(
+            ["npm", "install", "--global", "--prefix", str(prefix),
+             "--no-audit", "--no-fund", str(archive)],
+            cwd=self.root, text=True, capture_output=True, check=True,
+        )
+        installed_cli = prefix / "bin" / "betelgeuze"
+        packaged_project = self.root / "packaged project"
+        subprocess.run(
+            [str(installed_cli), "init", str(packaged_project), "--name", "Packaged"],
+            cwd=self.root, text=True, capture_output=True, check=True,
+        )
+        self.assertEqual(
+            (packaged_project / ".gitignore").read_text(),
+            (ROOT / "starter/.gitignore").read_text(),
+        )
+        self.assertFalse((packaged_project / "gitignore.template").exists())
+        self.assertTrue((packaged_project / ".env.example").is_file())
+        skills = self.root / "packaged-skills"
+        subprocess.run(
+            [str(installed_cli), "install-skills", str(skills)],
+            cwd=self.root, text=True, capture_output=True, check=True,
+        )
+        self.assertEqual(len(list(skills.glob("bgx-*/SKILL.md"))), 4)
 
     def test_traceability_needs_defined_and_covered_requirements(self):
         self.run_cli("check", expected=1)

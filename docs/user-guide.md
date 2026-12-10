@@ -2,7 +2,7 @@
 
 ## Create a project in your coding agent
 
-Clone Betelgeuze, put its `bin/` directory on your PATH, and run `betelgeuze install-skills <agent-skills-directory>`. For Codex you can use `~/.agents/skills`. Start a new agent session so it discovers the installed skills. Invoke skills by name using your host's syntax, for example `$bgx-start` in Codex.
+Once the npm package is published, install it with `npm install --global @codegress/betelgeuze@latest`. If you have GitHub access, you can also [install from source](development.md#package-installation). Run `betelgeuze install-skills <agent-skills-directory>` and start a fresh agent session. The CLI requires Python 3.9 or later. Creating and running a prototype also requires Git, Make and Node.js 22 on macOS or Linux. Use your agent's skill picker or invoke the skill with its mention syntax, such as `$bgx-start`.
 
 The design skill includes a [visual direction library](../skills/bgx-design/references/visual-directions/index.md). Browse the screenshots for navigation and composition ideas, then adapt a direction to your product and brand. They are static references, not accessible or responsive implementations. The installer preserves existing local skill files and reference assets; use a fresh destination to install a new version alongside a customized installation.
 

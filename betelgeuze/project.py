@@ -29,6 +29,11 @@ def init_project(destination: Path, name: str) -> None:
             ignore=lambda _, names: [item for item in names if item in SKIP or
                                      (item.startswith(".env") and item != ".env.example")],
         )
+        # npm excludes .gitignore files from package archives.
+        ignore_template = draft / "gitignore.template"
+        if not (draft / ".gitignore").exists():
+            shutil.copyfile(ignore_template, draft / ".gitignore")
+        ignore_template.unlink()
         marker = draft / MARKER
         marker.parent.mkdir(exist_ok=True)
         marker.write_text(json.dumps({"schema": 1, "name": name, "phase": "brief"}, indent=2) + "\n",

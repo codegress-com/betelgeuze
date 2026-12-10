@@ -16,6 +16,12 @@ Run `make doctor`, `make install` and `make verify` from the repository root. `m
 
 The CLI uses Python's standard library. The template pins npm dependencies and the PocketBase binary with platform-specific release checksums. The installer targets macOS and Linux on arm64 and amd64. CI runs on Ubuntu with Chromium. The portable workflow requires no API key or agent-specific integration. Skills are plain Markdown and control a project through its CLI, files, browser and development commands.
 
+## Package installation
+
+The repository root is an npm package containing the Python CLI, skills, policies and starter. Install a release branch directly with `npm install --global github:codegress-com/betelgeuze`. The command still requires Python 3.9 or later. No npm registry release is required for this GitHub installation. Git must be authenticated for access to the private repository.
+
+Use `npm pack` to inspect and test the distribution. npm omits `.gitignore` from packages, so `starter/gitignore.template` must match `starter/.gitignore`; project initialization restores the file from the template when needed. Test a packed installation with a temporary npm prefix and initialize a project outside the repository. Publishing a registry release additionally requires ownership of the npm scope.
+
 ## Verification scope
 
 `make verify` checks repository formatting, CLI behavior, documentation links, TypeScript, lint, a Next.js production build and real Chromium journeys against an isolated PocketBase instance. The browser suite covers sign-in, feedback validation and storage, reload, keyboard dialog behavior, mobile layout, triage, export and collection authorization. Add product-specific journeys as the generated prototype grows.
@@ -23,3 +29,20 @@ The CLI uses Python's standard library. The template pins npm dependencies and t
 `make security-check` runs the npm advisory audit. `make license-check` inspects npm lockfile metadata, including optional and development packages, and flags terms outside the allowlist. Add `LICENSE_FLAGS=--all` to see the full inventory. Review flagged npm packages before redistribution. These commands do not inventory the native PocketBase binary or the browser runtime. PocketBase releases and maintenance information are published on its [upstream repository](https://ganigeorgiev.com/pocketbase/pocketbase).
 
 For CI changes, pin GitHub Actions to commits and leave checkout credentials disabled. Follow the [contribution workflow](../CONTRIBUTING.md) and document skipped checks or operating limits in the PR.
+
+## Publish to npm
+
+This process publishes `@codegress/betelgeuze` to the public npm registry. The GitHub repository is private. Only files included in the npm archive are distributed.
+
+### First release
+
+1. Sign in with an npm account that can publish under `@codegress` and has two-factor authentication enabled. Run `npm login --registry https://registry.npmjs.org/` from the workstation.
+2. Check out the exact version on `main`. Run the repository checks and `npm pack --dry-run --ignore-scripts`. Review the archive contents before the first publication.
+3. Publish the initial version with `npm publish --access public --ignore-scripts`. This creates the package settings where you can configure a trusted publisher.
+4. In the npm package settings under **Trusted publishing**, add GitHub Actions. Use organization `codegress-com`, repository `betelgeuze`, and workflow filename `publish-npm.yml`. Leave the environment field empty and allow direct publishing with `npm publish`.
+
+### Later releases
+
+Bump the version in the repository through a PR. Merge to `main`, then open **Actions → Publish npm package → Run workflow** and select `main`. With **publish** unchecked the workflow only runs verification and previews the publication. Check **publish** to publish the version after those checks pass. The workflow authenticates with npm through GitHub OIDC. Provenance attestations require a public source repository.
+
+[Trusted publishing on npm](https://docs.npmjs.com/trusted-publishers/)
