@@ -1,3 +1,5 @@
+![Betelgeuze wordmark beside a red-orange star](docs/images/betelgeuze-hero.webp)
+
 # Betelgeuze
 
 Turn an idea into a prototype people can try and a specification a team can build from. Describe the problem in your own words, choose a design, and use real review notes to improve the prototype and its written requirements together.
