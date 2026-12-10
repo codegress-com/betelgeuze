@@ -2,6 +2,8 @@
 
 # Navrhněte rozpis dobrovolníků na školní jarmark
 
+[Přečtěte si podrobný průchod se skutečnými rozhodnutími, chybami a výstupy každé fáze](workbook-cs.md)
+
 Projdete skutečnou relací Betelgeuze od nové složky. V chatu jsem vystupoval jako organizátor jarmarku a odpovídal postupně na otázky. Celý původní přepis je odkázaný nahoře.
 
 **V tomto návodu**
