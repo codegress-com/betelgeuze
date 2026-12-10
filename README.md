@@ -1,15 +1,22 @@
-<img src="assets/betelgeuze-symbol.png" alt="" width="56" height="56" align="right">
+![Betelgeuze wordmark beside a red-orange star](docs/images/betelgeuze-hero.webp)
 
 # Betelgeuze
 
-Betelgeuze guides your coding agent from a product idea to an interactive prototype. Try the design with customers, collect feedback by revision, and capture the agreed behavior in a Functional Design Document (FDD).
+Turn an idea into a prototype people can click through and a guide a team can build from. Describe what you want in your own words, choose how it should look, and collect feedback from people trying it. Betelgeuze helps your AI coding assistant keep the prototype and its written requirements in sync.
 
-**[Set up Betelgeuze](docs/quickstart.md#before-you-start)**
+## Get started
 
-After the npm package is published, install it with `npm install --global @codegress/betelgeuze@latest`. With GitHub access, you can [install directly from the repository](docs/development.md#package-installation).
+1. [Install Betelgeuze and connect your assistant](docs/install.md).
+2. [Open a sample preview](docs/getting-started.md#try-the-sample-preview). Sign in locally and leave a practice note.
+3. [Make your own prototype](docs/getting-started.md#create-your-own-prototype). Follow a meeting room example from idea to feedback and handoff.
 
-- **Try the demo.** [Submit and export a review note](docs/quickstart.md#try-the-demo).
-- **Create a prototype.** [Start with Next.js, shadcn/ui, and PocketBase](docs/quickstart.md#start-your-own-prototype).
-- **Review a prototype.** [Collect feedback and plan the next revision](docs/review.md).
+![Desktop review workspace showing feedback, status, and an export action](docs/images/review-desktop.png)
 
-[Documentation](docs/README.md) · [Workflow](docs/user-guide.md) · [Development](docs/development.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT License](LICENSE)
+[See the mobile review workspace](docs/images/review-mobile.png)
+
+## Find help
+
+- [Troubleshoot installation and preview problems](docs/troubleshooting.md)
+- [Set up a review workspace for invited reviewers](starter/docs/REVIEW-WORKSPACE.md)
+- [Report a problem or suggest an improvement](CONTRIBUTING.md)
+- [Documentation index](docs/README.md) · [Workflow guide](docs/user-guide.md) · [Developer documentation](docs/development.md) · [MIT license](LICENSE)

@@ -1,10 +1,12 @@
-# Contributing to Betelgeuze
+# Give feedback on Betelgeuze
 
-Use the GitHub issue forms to report defects and propose ideas. Discuss a material change in an issue before implementing it.
+- [Report a problem](https://github.com/codegress-com/betelgeuze/issues/new?template=bug.yml). Tell us what you tried, what you expected, and what happened.
+- [Suggest an improvement](https://github.com/codegress-com/betelgeuze/issues/new?template=feature.yml). Describe what you want to do and how the change would help.
 
-1. Start from the latest `main` on a topic branch, for example `codex/update-feedback-export`.
-2. Write commits, pull request titles and descriptions, and repository documentation in English.
-3. Run `make verify` and describe the coverage for affected platforms and product journeys. Update the user guide when behavior changes.
-4. Open a pull request into `main`. Wait for review, resolve review conversations, and require the **verify** check to pass before squash-merging.
+Please use the issue forms to share problems and ideas. Remove private information from logs, screenshots, and examples before sharing. For a security concern, follow our [security reporting instructions](SECURITY.md).
 
-The intended server policy requires pull requests, passing CI and resolved review conversations, and blocks direct updates and force pushes to `main`. Repository administrators manage GitHub enforcement.
+## Maintainers
+
+Start from the latest `main` on a topic branch. Write documentation, commits, and pull requests in English. Run `make verify` and describe the coverage for affected platforms and product journeys. Update the user guide when behavior changes.
+
+Open a pull request into `main`. Resolve review conversations and require the **verify** check to pass before squash-merging. Repository administrators manage branch protection.
