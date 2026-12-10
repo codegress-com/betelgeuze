@@ -1,107 +1,89 @@
-[Betelgeuze](../../README.md) · [Česky](cs.md)
+[Betelgeuze](../../README.md) · [Česky](cs.md) · [Original Czech exchange](chat-log.md)
 
-# Prototype a volunteer shift desk
+# Design the volunteer rota for a school fair
 
-Take a food pantry's scheduling idea from a rough request to a clickable preview and a written specification a team can build from. You will try two jobs: a volunteer claims a shift, and a coordinator sees it on the roster. Then you'll use one review note to improve both the prototype and the specification.
+Follow a live Betelgeuze session from a new project folder. I played a school fair organizer and answered questions one at a time. The dialogue below translates the Czech session. The original conversation is linked above.
 
-**Where to start:** [Install and open the project](#1-install-and-open-the-project) · [Agree on the brief](#2-agree-on-the-brief) · [Choose and try a design](#3-choose-and-try-a-design) · [Review real feedback](#4-review-real-feedback) · [Hand off](#5-hand-off) · [Work more effectively](#6-work-more-effectively)
+**In this tutorial**
 
-The chat messages below are prompts to reuse. The screens, review note and results come from the local **Shift Desk** tutorial pilot. The exercise switches between two simulated product roles. The feedback workspace has its own real reviewer and maintainer accounts for the local preview.
+[1. Install and open a work folder](#1-install-and-open-a-work-folder) · [2. Explain who needs to do what](#2-explain-who-needs-to-do-what) · [3. Check the proposed layout, then try the result](#3-check-the-proposed-layout-then-try-the-result) · [4. Submit a note and retest the change](#4-submit-a-note-and-retest-the-change) · [5. Accept the tested version and get a handoff](#5-accept-the-tested-version-and-get-a-handoff)
 
-## 1. Install and open the project
+## 1. Install and open a work folder
 
-Open Terminal on macOS or Linux. On Windows, use an Ubuntu terminal in [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) and keep the assistant, tools and project in that environment. Install [Node.js 22.x](https://nodejs.org/en/download), [Python 3.9 or newer](https://www.python.org/downloads/), Git and Make. If you see another major version from `node --version`, switch to 22 before running the preview.
+Open Terminal on macOS or Linux. On Windows, use an Ubuntu terminal in WSL for the preview. Set up Node.js **22.x**, Python 3.9 or newer, Git, and Make in the same environment as the assistant. The [installation reference](../install.md) explains how to set them up.
 
-**In the terminal**, run the installer and check that the command works.
+In the terminal, install Betelgeuze and check its help:
 
 ```sh
 npm install --global @codegress/betelgeuze@latest
 betelgeuze --help
 ```
 
-Expect commands that include `init`, `install-skills`, and `check`. Then use the one skills command that fits your assistant:
+Install skills for your own assistant. Run one of these commands, then restart it:
 
 - Codex: `betelgeuze install-skills "$HOME/.agents/skills"`
 - Claude Code: `betelgeuze install-skills "$HOME/.claude/skills"`
 
-Restart the assistant. Open a parent folder where you can create projects. Start each `bgx-*` skill **in the assistant's chat**. Use the skill picker, type `$bgx-start` in Codex, or `/bgx-start` in Claude Code. The same convention applies to the later skills.
+Open the folder where you want the new prototype to live. Invoke skills in the chat using the picker, `$bgx-start` in Codex, or `/bgx-start` in Claude Code. The live run installed the skills from the repository into an isolated folder and used the command-line Codex host.
 
-[See all installation options](../install.md) · [Fix a setup problem](../troubleshooting.md)
+## 2. Explain who needs to do what
 
-## 2. Agree on the brief
+> **Me:** We need a simpler way to organize shifts at the stalls at a school fair.
+>
+> **Assistant:** Should visitors book a specific service or time at a stall, or should the organizer match stall offers with requests?
+>
+> **Me:** I mean shifts for parents who help at the stalls. A parent should take a free time slot, and the organizer should see where they still need a volunteer. Visitors don't book anything.
 
-Start `bgx-start` and give the assistant the problem, not an entire feature list.
+The assistant then asked if parents need an account or just a name or contact. I chose a name or nickname only, with fictional names in the prototype. That changed what the assistant put in the brief, the FDD (the written design for the product) and the acceptance scenarios. Check that the people and actions in the summary match your intention before you approve the brief.
 
-> Our food pantry fills volunteer shifts over text messages. People keep asking which shifts still need help. I want to try a simple sign-up and let a coordinator see who joined.
+![Screenshot reproduced from the original question about who books a slot](images/live-chat.webp)
 
-When the assistant asks what must work in the review, give it a small scenario:
+[See the actual brief and requirement excerpts](live-outputs.md)
 
-> Alex should be able to claim the one remaining place on the packing shift. The produce intake shift is already full. The coordinator should see Alex appear on the packing roster. Use fictional names and shifts and keep this on my computer. We can simulate both job roles and the roster for this preview.
+## 3. Check the proposed layout, then try the result
 
-The assistant can create a `shift-desk` folder and write `docs/BRIEF.md` and the start of `docs/FDD.md`. Look for the two jobs and the decisions about synthetic data and simulation. Confirm the brief. If you prefer to create the folder yourself, run `betelgeuze init shift-desk --name "Shift Desk"` from its parent, open the new project folder and then use the skill.
+The assistant proposed two views: **Pomáhám** (I'm helping) for volunteers and **Organizuji** (I'm organizing) for the coordinator. It suggested a compact list instead of a shrunken timetable at phone width. At this point `DESIGN.md` described the plan and expressly said that the real screens were still to be checked.
 
-## 3. Choose and try a design
-
-Start `bgx-design` from inside the project. Mention any branding you have and say how the most important action should fit the task.
-
-> A volunteer checks shifts on a phone. Keep the date, time, remaining places and action together. Use a simple forest green accent. Show the difference between a shift that is full and a shift I already booked. Give the coordinator a separate roster view.
-
-Look at the same example shift in the proposed layouts. Find the available place and the booked state at phone width. Ask the assistant to record the chosen layout and limits in `docs/DESIGN.md`.
-
-Start `bgx-build`. In the project folder run `make install` once and `make run` when you want to open the preview. The assistant can do this for you. Open the local address the terminal prints. Keep that terminal running while you try the preview, and use **Ctrl+C** to stop it later.
-
-**Try it yourself.** First, find **Receive produce delivery** and check that **Shift full** is disabled. Choose **Claim shift** for **Pack pantry orders**. Expect **You’re booked**. Switch to **Coordinator** and check that Alex appears. Reload. The sample roster resets. This is a useful moment to ask what survives a refresh, which accounts are simulated, and what the future app needs to store.
-
-## 4. Review real feedback
-
-Open **Feedback** in the running local preview. Sign in as `reviewer@betelgeuze.dev` with the local password `betelgeuze-demo`. Choose **Add feedback**. Record the prototype path `/` and submit a concrete observation:
-
-> Show whether Alex’s confirmation survives a reload. We mistook the preview for a saved roster.
-
-Sign out and sign in as `admin@betelgeuze.dev` with the same local password. Choose **Export JSON**. The screenshot shows the note and its path and revision after export.
-
-![Feedback queue with the recorded roster note and the Export JSON action](images/shift-feedback.webp)
-
-Start `bgx-review` and give it the export. For this pilot, the preview should explain its session-only behavior, while the specification should require durable claims for the future product.
-
-> Apply this note. Say “Confirmed for this session” in the coordinator view and warn on the volunteer confirmation that reloading resets the preview. Update the FDD and the scenario. Leave production sign-in and retention as open decisions.
-
-The note can also be imported and listed from the project folder:
+I accepted that direction and invoked `$bgx-build`. I asked for the link and a concrete task for each role. Run `make install` once in the prototype folder and `make run` to open a local preview. Follow the URL from your terminal. If the default port is busy, the run I used was:
 
 ```sh
-betelgeuze feedback import "$HOME/Downloads/betelgeuze-feedback.json"
-betelgeuze feedback list
+make run WEB_PORT=4186 DB_PORT=8206
 ```
 
-Use the downloaded filename if it differs. The pilot recorded the note as `applied` with `FR-002`, the roster requirement. Ask the assistant to show the recorded decision, affected requirement, and proof that it was retested. A note marked **Reviewed** in the browser has been acknowledged. Its project-level disposition records what happened to it. Defer or decline a note with a reason if you decide to keep the scope as it is.
+In the browser, choose **Chci pomoct** for **Koláče a limonáda**. Try submitting with the name blank. Then enter the example nickname **Kája**, choose **Přihlásit se na směnu**, and check the confirmation. Reload and verify that the same browser still shows the shift as full. Switch to **Organizuji** and check the remaining capacity.
 
-![Mobile preview showing the booked packing shift and a notice that reloading resets the session](images/shift-claim-mobile.webp)
+![Mobile view from the first live run after submitting the sign-up](images/live-first-confirmation.webp)
 
-For review outside your computer, use [private preview setup](../../starter/docs/REVIEW-WORKSPACE.md#prepare-a-private-preview) and real reviewer accounts before sharing access.
+In a second browser profile the same place was still free. This exposed a limit the initial confirmation did not communicate. A refresh test and a second-browser test answer different questions. The first tells you whether a change survives a reload. The second tells you whether two people can see the same saved data.
 
-## 5. Hand off
+## 4. Submit a note and retest the change
 
-Have the assistant run `betelgeuze check`. In the pilot it flagged a missing **Traceability** section. Adding the expected heading made the structural check pass. A green check still leaves you and the decision owner to judge whether each rule is precise enough to implement.
+I opened `/feedback` on the same local preview. I signed in as the sample reviewer, `reviewer@betelgeuze.dev`, using the local-only demo password `betelgeuze-demo`. I filed this note against the homepage:
 
-Ask the assistant to show one complete chain. The pilot linked the coordinator's need `REQ-002` to the roster behavior `FR-002`, capacity rule `BR-001`, expected result `AC-001` and browser scenario `SC-001`. Retest the full-shift state and the claim-to-coordinator sequence before accepting. Keep the review notes and evidence tied to the version the team saw.
+> After signing up I see “Done,” but the place is still free on a second device. Say in the confirmation that this is a preview and the change only stays in this browser.
 
-Share the source revision, how to start the preview, the open questions and these four files:
+Then I signed out, signed in as `admin@betelgeuze.dev` with the same local password, and used **Export JSON**. I gave the actual export to `$bgx-review` and approved a narrow change. Both views should say that changes only affect the current browser. Shared storage remained outside the scope of the preview.
 
-- `docs/BRIEF.md` for the problem, users and agreed scope.
-- `docs/DESIGN.md` for the chosen layout, language and behavior at different widths.
-- `docs/FDD.md` for what the real application should do and how the preview represents it.
-- `qa/SCENARIOS.md` for the actions and outcomes the team can check.
+![Actual review workspace with the exported note about the second browser](images/live-feedback.webp)
 
-In the example, product account access, durable claims, retention and handling of concurrent sign-ups still need implementation decisions. Settle them with the decision owner before handing the specification to a team as implementation-ready.
+The assistant updated both views and the confirmation, linked the note to the functional requirement, and marked it applied. I retried the flow. A page reload still preserved the booking but produced a browser error beginning “Hydration failed.” I sent that exact error back, along with what still worked. After the repair, I restarted the preview and tested two sign-ups, Kája and Iva. Both survived a reload in the original browser, the second browser remained independent, and the browser reported zero page errors in this check.
 
-## 6. Work more effectively
+![Revised mobile confirmation explains that the change is stored only in this browser](images/live-final-confirmation.webp)
 
-- **Describe the task before prescribing the screen.** “I need to distinguish full from already booked” gives the assistant a testable outcome.
-- **Test an awkward case early.** Use a full shift, a reload, or the coordinator view. Ask what changes on screen and what changes in stored data.
-- **Make feedback reproducible.** Give the screen, the action, the observed result and the expected result. Change the scope only after the owner has agreed.
-- **Resume in the same folder.** `betelgeuze status` reports the phase and the number of open notes. Ask the assistant to read the brief, design and last feedback decision first.
-- **Call out simulations at the action.** A reviewer should see what will reset before relying on a confirmation. Write the intended production behavior into the FDD.
+This is the difference between reviewing what a screen says and testing what a screen does. Give the assistant the steps you used, a precise observation, and the condition that would make you accept the fix.
 
-[See excerpts from the actual pilot outputs](pilot-outputs.md)
+## 5. Accept the tested version and get a handoff
 
-[Feedback reference](../review.md) · [Handoff reference](../handoff.md) · [Troubleshooting](../troubleshooting.md)
+I invoked `$bgx-review` again, described the two successful sign-ups and the second-browser result, and explicitly accepted the scope of the preview. I asked how a colleague should run it, where to leave feedback, and what was still open.
+
+Betelgeuze produced `HANDOFF.md` and linked the brief, design, FDD, scenarios, and imported feedback. It did not initially identify a source revision, so I asked it to record an exact local revision.
+
+Review those files together before handing them over. Confirm which version you tested and which commands passed. In this example, the package and browser checks for the feedback workspace passed, and the final two sign-ups were exercised separately in the browser. The production build passed with webpack. Turbopack encountered a local process or port restriction, so the two results are recorded separately.
+
+The accepted prototype still has browser-local sign-ups and simulated product roles. Before real use, the team needs shared storage, actual access control, and a rule for two parents trying to claim the last place at the same time. The handoff records those decisions as open.
+
+[Inspect the actual handoff and requirement excerpts](live-outputs.md) · [See the original Czech exchange](chat-log.md)
+
+The prototype source revision is `ad02acd`. The local tag `prototype-handoff` points to the handoff revision `2c4c558`. Both came from the live session.
+
+[Earlier worked example: Shift Desk](earlier-example.md)

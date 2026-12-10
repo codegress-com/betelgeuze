@@ -6,7 +6,7 @@ Turn an idea into a prototype people can try and a specification a team can buil
 
 **[English](docs/tutorial/README.md) · [Česky](docs/tutorial/cs.md)**
 
-Create a volunteer scheduling prototype for a food pantry. You'll install Betelgeuze, test a volunteer sign-up and coordinator view, then work through a real review note and handoff. The tutorial includes messages you can paste and screenshots of the states you'll check.
+Follow a real session building a volunteer scheduling prototype for a school fair. You'll install Betelgeuze, test a volunteer sign-up and coordinator view, then work through a real review note and handoff. Read the original conversation, see the preview states, and inspect the handoff records.
 
 ## Find a specific step
 

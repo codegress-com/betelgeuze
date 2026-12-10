@@ -8,4 +8,4 @@
 
 ## Create your own prototype
 
-The Shift Desk tutorial takes you from installation through design, feedback and handoff. Choose [English](tutorial/README.md) or [Čeština](tutorial/cs.md).
+The school fair tutorial takes you from installation through design, feedback and handoff. Choose [English](tutorial/README.md) or [Čeština](tutorial/cs.md).

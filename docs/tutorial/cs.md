@@ -1,107 +1,89 @@
-[Betelgeuze](../../README.md) · [English](README.md)
+[Betelgeuze](../../README.md) · [English](README.md) · [Původní přepis chatu](chat-log.md)
 
-# Navrhněte přihlašování na dobrovolnické směny
+# Navrhněte rozpis dobrovolníků na školní jarmark
 
-Z nápadu pro potravinovou výdejnu vznikne prototyp, který si lze proklikat, a zadání pro tým, který podle něj může aplikaci postavit. Vyzkoušíte dvě role. Dobrovolník si vezme směnu a koordinátor jej uvidí v rozpisu. Pak podle jedné připomínky upravíte prototyp i specifikaci.
+Projdete skutečnou relací Betelgeuze od nové složky. V chatu jsem vystupoval jako organizátor jarmarku a odpovídal postupně na otázky. Celý původní přepis je odkázaný nahoře.
 
-**Kam dál:** [Instalace a otevření projektu](#1-instalace-a-otevření-projektu) · [Ujasnění zadání](#2-ujasnění-zadání) · [Návrh a první zkouška](#3-návrh-a-první-zkouška) · [Připomínka a revize](#4-připomínka-a-revize) · [Předání](#5-předání) · [Praktické tipy](#6-praktické-tipy)
+**V tomto návodu**
 
-Zprávy v chatu si můžete zkopírovat. Snímky, připomínka a výsledky pocházejí z místního pilotu **Shift Desk**. Dvě role v produktu jsou simulované. Pro sběr připomínek v místním náhledu se přihlašujete skutečným účtem recenzenta nebo správce.
+[1. Instalace a otevření pracovní složky](#1-instalace-a-otevření-pracovní-složky) · [2. Ujasněte, kdo má co udělat](#2-ujasněte-kdo-má-co-udělat) · [3. Posuďte návrh a vyzkoušejte výsledek](#3-posuďte-návrh-a-vyzkoušejte-výsledek) · [4. Odešlete připomínku a změnu znovu vyzkoušejte](#4-odešlete-připomínku-a-změnu-znovu-vyzkoušejte) · [5. Přijměte ověřenou verzi a vyžádejte si předání](#5-přijměte-ověřenou-verzi-a-vyžádejte-si-předání)
 
-## 1. Instalace a otevření projektu
+## 1. Instalace a otevření pracovní složky
 
-Na macOS a Linuxu otevřete Terminál. Ve Windows použijte terminál Ubuntu v [prostředí WSL](https://learn.microsoft.com/cs-cz/windows/wsl/install). Asistenta, nástroje i projekt mějte v tomtéž prostředí. Nainstalujte [Node.js řady 22](https://nodejs.org/en/download), [Python 3.9 nebo novější](https://www.python.org/downloads/), Git a Make. Pokud `node --version` ukáže jinou hlavní verzi, před spuštěním náhledu přepněte na 22.
+Na macOS nebo Linuxu otevřete Terminál, ve Windows použijte pro náhled terminál Ubuntu ve WSL. V prostředí asistenta potřebujete Node.js **řady 22**, Python 3.9 nebo novější, Git a Make. Jednotlivé kroky popisuje [podrobná instalace](../install.md).
 
-**V terminálu** spusťte instalaci a ověřte, že příkaz funguje.
+V terminálu spusťte instalaci a ověřte, že se zobrazí nápověda:
 
 ```sh
 npm install --global @codegress/betelgeuze@latest
 betelgeuze --help
 ```
 
-V nápovědě hledejte `init`, `install-skills` a `check`. Podle svého asistenta spusťte jeden instalační příkaz:
+Nainstalujte dovednosti podle toho, jakého asistenta používáte. Pak ho restartujte.
 
 - Codex: `betelgeuze install-skills "$HOME/.agents/skills"`
 - Claude Code: `betelgeuze install-skills "$HOME/.claude/skills"`
 
-Asistenta restartujte. Otevřete v něm složku, kam chcete své projekty ukládat. Dovednosti `bgx-*` spouštějte **v chatu asistenta**. Použijte nabídku dovedností, v Codexu napište `$bgx-start` nebo v Claude Code `/bgx-start`. Stejným způsobem se spouštějí další dovednosti.
+Otevřete složku, kde má vzniknout prototyp. Dovednost se spouští v chatu. Použijte nabídku, `$bgx-start` v Codexu nebo `/bgx-start` v Claude Code. V tomto běhu jsem nainstaloval dovednosti z repozitáře do samostatné místní složky a spustil Codex z terminálu.
 
-[Všechny možnosti instalace](../install.md) · [Řešení problémů s instalací](../troubleshooting.md)
+## 2. Ujasněte, kdo má co udělat
 
-## 2. Ujasnění zadání
+> **Já:** Potřebujeme jednodušší způsob, jak na školním jarmarku domluvit služby u stánků.
+>
+> **Asistent:** Má návštěvník rezervovat konkrétní službu/čas u stánku, nebo poslat poptávku, kterou následně propojí organizátor?
+>
+> **Já:** Myslím tím služby rodičů, kteří u stánku pomáhají. Rodič si má vzít volný čas a organizátor se má podívat, kde ještě někoho shání. Návštěvníci nic nerezervují.
 
-Spusťte `bgx-start` a popište problém, ze kterého vycházíte.
+Asistent se dál ptal, jestli rodič potřebuje účet, nebo mu stačí jméno či kontakt. Pro prototyp jsem zvolil jen jméno nebo přezdívku a smyšlené údaje. Asistent podle toho doplnil brief, FDD (popis chování produktu) a ověřovací scénáře. Než zadání potvrdíte, ověřte, že v něm aktéři i jejich činnosti odpovídají vašemu záměru.
 
-> V potravinové výdejně obsazujeme dobrovolnické směny přes zprávy. Lidé se pořád ptají, kde ještě chybí pomoc. Chci zkusit jednoduché přihlašování a umožnit koordinátorovi vidět, kdo se přihlásil.
+![Snímek vykreslený z původní otázky, kdo si rezervuje čas](images/live-chat.webp)
 
-Až přijde otázka, co přesně mají lidé při zkoušce udělat, použijte příklad:
+[Ukázky skutečného briefu a požadavků](live-outputs.md)
 
-> Alex se má přihlásit na poslední místo na směně balení. Příjem zeleniny už je plný. Koordinátor uvidí, že Alex přibyl v rozpisu balení. Použij vymyšlená jména a směny, vše na mém počítači. Obě role i rozpis můžeme v prototypu simulovat.
+## 3. Posuďte návrh a vyzkoušejte výsledek
 
-Asistent může založit složku `shift-desk` a napsat `docs/BRIEF.md` i začátek `docs/FDD.md`, tedy popisu požadovaného chování. Než zadání potvrdíte, najděte v něm obě činnosti a domluvu o datech a simulacích. Složku můžete vytvořit také sami příkazem `betelgeuze init shift-desk --name "Shift Desk"` z nadřazené složky. Pak ji otevřete v asistentovi a spusťte dovednost.
+Asistent navrhl dva pohledy, **Pomáhám** pro rodiče a **Organizuji** pro koordinátora. Na telefonu doporučil přehledný seznam místo zmenšené tabulky. V této chvíli `DESIGN.md` popisoval návrh a výslovně uváděl, že skutečné obrazovky se teprve ověří.
 
-## 3. Návrh a první zkouška
-
-Ve složce projektu spusťte `bgx-design`. Pokud máte logo nebo barvy, předejte je a popište, jak má hlavní úkol fungovat.
-
-> Dobrovolník prohlíží směny na telefonu. Datum, čas, počet míst a akce ať jsou vedle sebe. Použij střídmou lesní zelenou. Potřebuju odlišit plnou směnu od té, na kterou už jsem přihlášený. Koordinátor má mít vlastní rozpis.
-
-Porovnejte návrhy na stejném příkladu směny. Na šířce telefonu najděte volné místo i stav po přihlášení. Vybraný návrh a jeho omezení nechte zapsat do `docs/DESIGN.md`.
-
-Spusťte `bgx-build`. Pro první spuštění zadejte ve složce projektu `make install` a pak `make run`. Asistent to může spustit za vás. Otevřete místní adresu, kterou vypíše terminál. Po dobu zkoušení jej nechte otevřený. Až skončíte, stiskněte **Ctrl+C**.
-
-**Zkuste sami.** U směny **Receive produce delivery** ověřte, že tlačítko **Shift full** je neaktivní. U **Pack pantry orders** stiskněte **Claim shift**. Očekávejte **You’re booked**. Přepněte na **Coordinator** a najděte Alexe. Obnovte stránku. Ukázkový rozpis se vrátí do počátečního stavu. Zeptejte se, která data přežijí obnovení stránky, které účty jsou simulované a co bude skutečná aplikace ukládat.
-
-## 4. Připomínka a revize
-
-Běžící náhled nabízí odkaz **Feedback**. Přihlaste se jako `reviewer@betelgeuze.dev` s místním heslem `betelgeuze-demo`. Zvolte **Add feedback**, nastavte cestu `/` a popište problém:
-
-> Napište, jestli Alexovo potvrzení přežije obnovení stránky. Ukázkový rozpis jsme považovali za uložený.
-
-Odhlaste se a přihlaste jako `admin@betelgeuze.dev` se stejným místním heslem. Stáhněte soubor přes **Export JSON**. Snímek ukazuje anglické znění této připomínky použité v pilotu, její cestu a revizi.
-
-![Fronta připomínek s poznámkou k rozpisu a akcí Export JSON](images/shift-feedback.webp)
-
-Spusťte `bgx-review` a předejte asistentovi export. V pilotu chceme v prototypu vysvětlit dočasný stav, ale do specifikace zapsat trvalé uložení pro skutečný produkt.
-
-> Zapracuj připomínku. Rozpis koordinátora má ukázat „Confirmed for this session“. Dobrovolníkovi po přihlášení na směnu napiš, že obnovení stránky resetuje náhled. Uprav FDD a scénář. Produkční přihlášení a dobu uchování zatím nech otevřené.
-
-Ze složky projektu lze export také importovat a vypsat v terminálu.
+S návrhem jsem souhlasil a spustil `$bgx-build`. Požádal jsem o adresu náhledu a konkrétní zkoušku pro každou roli. Ve složce prototypu spusťte jednou `make install` a pro místní náhled `make run`. Otevřete adresu, kterou vypíše terminál. Pokud je výchozí port obsazený, můžete použít stejně jako v tomto běhu:
 
 ```sh
-betelgeuze feedback import "$HOME/Downloads/betelgeuze-feedback.json"
-betelgeuze feedback list
+make run WEB_PORT=4186 DB_PORT=8206
 ```
 
-Pokud má stažený soubor jiný název, použijte skutečný název. V pilotu skončila připomínka jako `applied` s odkazem na požadavek `FR-002`. Nechte si ukázat rozhodnutí, dotčený požadavek a výsledek opakované zkoušky. Stav **Reviewed** v prohlížeči znamená, že se někdo poznámkou zabýval. O tom, co se skutečně změnilo nebo odložilo, rozhoduje záznam v projektu.
+V prohlížeči vyberte **Chci pomoct** u **Koláče a limonáda**. Nejdřív zkuste formulář odeslat bez jména. Pak vyplňte přezdívku **Kája**, stiskněte **Přihlásit se na směnu** a zkontrolujte potvrzení. Obnovte stránku a ověřte, že stejný prohlížeč ukazuje směnu jako obsazenou. Přepněte na **Organizuji** a podívejte se na volnou kapacitu.
 
-![Mobilní náhled s obsazenou směnou a upozorněním, že obnovení stránky vrátí ukázku na začátek](images/shift-claim-mobile.webp)
+![Mobilní pohled ze skutečného běhu po potvrzení směny](images/live-first-confirmation.webp)
 
-Než pozvete někoho mimo svůj počítač, připravte [soukromý náhled a účty recenzentů](../../starter/docs/REVIEW-WORKSPACE.md#prepare-a-private-preview).
+V druhém profilu prohlížeče bylo totéž místo stále volné. Tím jsem narazil na omezení, které potvrzení neříkalo. Obnovení stránky ověří, že změna nezmizí po načtení. Zkouška v jiném prohlížeči ověří, jestli stejná uložená data vidí dva lidé.
 
-## 5. Předání
+## 4. Odešlete připomínku a změnu znovu vyzkoušejte
 
-Požádejte asistenta, aby spustil `betelgeuze check`. V pilotu kontrola upozornila na chybějící sekci **Traceability**, kde se propojují požadavky a testovací scénáře. Po doplnění nadpisu kontrola prošla. Zda jsou pravidla dost přesná pro skutečnou implementaci, posuďte se zadavatelem.
+Na stejné místní adrese jsem otevřel `/feedback` a přihlásil se jako ukázkový recenzent `reviewer@betelgeuze.dev` s místním heslem `betelgeuze-demo`. K hlavní stránce jsem vložil připomínku:
 
-Nechte si ukázat jeden úplný příklad. Pod `REQ-002` je potřeba koordinátora, `FR-002` ji rozepisuje jako chování rozpisu, `BR-001` určuje pravidlo kapacity, `AC-001` pozorovatelný výsledek a `SC-001` postup zkoušky v prohlížeči. Znovu vyzkoušejte plnou směnu i přihlášení a kontrolu rozpisu. Poznámky a výsledky zkoušek spojte s verzí, kterou tým skutečně viděl.
+> Po přihlášení vidím Hotovo, ale na druhém zařízení je místo stále volné. Napište u potvrzení, že jde o náhled a změna zůstává jen v tomto prohlížeči.
 
-Spolu s verzí zdrojového kódu, návodem ke spuštění a otevřenými otázkami předejte:
+Odhlásil jsem se, přihlásil se jako `admin@betelgeuze.dev` se stejným místním heslem a stáhl soubor přes **Export JSON**. Skutečný export jsem předal dovednosti `$bgx-review` a schválil jen konkrétní změnu. Oba pohledy mají říkat, že se změna týká tohoto prohlížeče. Sdílené ukládání zůstalo mimo rozsah prototypu.
 
-- `docs/BRIEF.md` s problémem, uživateli a rozsahem.
-- `docs/DESIGN.md` s vybraným rozvržením a chováním na různých šířkách.
-- `docs/FDD.md` s chováním skutečné aplikace a způsobem, jak je předvádí prototyp.
-- `qa/SCENARIOS.md` s kroky a očekávanými výsledky pro zkoušení.
+![Skutečný seznam připomínek s exportovanou poznámkou o druhém prohlížeči](images/live-feedback.webp)
 
-V příkladu zůstávají otevřené přístupy do skutečné aplikace, trvalé ukládání, doba uchování a souběžná přihlášení. Než zadání označíte za připravené k realizaci, rozhodněte o nich se zadavatelem.
+Asistent doplnil upozornění do obou pohledů i do potvrzení, propojil připomínku s požadavkem a označil ji za zapracovanou. Zkoušku jsem opakoval. Po obnovení přihláška zůstala, ale prohlížeč vypsal chybu začínající „Hydration failed“. Poslal jsem asistentovi přesnou hlášku i popis toho, co fungovalo. Po opravě jsem náhled restartoval a zkusil dvě přihlášky, Káju a Ivu. Obě přežily obnovení v původním prohlížeči, druhý prohlížeč měl pořád vlastní data a při této zkoušce už prohlížeč nehlásil žádnou chybu stránky.
 
-## 6. Praktické tipy
+![Upravené mobilní potvrzení vysvětluje, že změna je uložená jen v tomto prohlížeči](images/live-final-confirmation.webp)
 
-- **Začněte činností uživatele.** „Potřebuju rozeznat plnou směnu od té, na kterou už jsem zapsaný“ říká, jak výsledek ověřit.
-- **Zkoušejte i nepohodlné situace.** Zkuste plnou směnu, obnovu stránky nebo přepnutí role. Ptejte se, co se mění na obrazovce a co v datech.
-- **Připomínku pište tak, aby šla zopakovat.** Uveďte obrazovku, krok, výsledek a co jste očekávali. Rozsah měňte po dohodě se zadavatelem.
-- **Vracejte se do stejné složky.** `betelgeuze status` ukáže fázi a počet otevřených připomínek. Nechte asistenta nejdřív přečíst zadání, návrh a poslední rozhodnutí.
-- **Dočasné chování přiznejte přímo u akce.** Recenzent má předem vědět, co se resetuje. Skutečné požadavky pak patří do FDD.
+Když hlásíte chybu, popište kroky, konkrétní výsledek a podle čeho poznáte, že oprava funguje.
 
-[Prohlédněte si výstupy ze skutečného pilotu](pilot-outputs.md)
+## 5. Přijměte ověřenou verzi a vyžádejte si předání
 
-[Sběr zpětné vazby](../review.md) · [Podrobnosti k předání](../handoff.md) · [Řešení problémů](../troubleshooting.md)
+Znovu jsem spustil `$bgx-review`, popsal výsledek dvou přihlášek i zkoušku v druhém prohlížeči a výslovně přijal rozsah prototypu. Požádal jsem o postup pro kolegu, adresu formuláře připomínek a přehled otevřených rozhodnutí.
+
+Betelgeuze vytvořilo `HANDOFF.md` s odkazy na zadání, návrh, FDD, scénáře a importovanou připomínku. První verze předání neurčovala revizi zdrojů, proto jsem si vyžádal přesnou místní revizi.
+
+Před předáním čtěte tyto výstupy společně. Potvrďte, kterou verzi jste zkoušeli a které příkazy prošly. V této ukázce prošly testy rozhraní pro připomínky a finální dvě přihlášky jsem ověřil samostatnou zkouškou v prohlížeči. Produkční sestavení prošlo s webpackem. U Turbopacku jsme narazili na omezení místního procesu nebo portu, oba výsledky proto zůstávají zaznamenané zvlášť.
+
+Přijatý prototyp stále ukládá přihlášky jen v prohlížeči a simuluje role. Pro skutečné použití potřebuje tým sdílené ukládání, řízení přístupu a pravidlo pro dva rodiče, kteří ve stejnou chvíli chtějí poslední místo. Předávací záznam tyto otázky uvádí jako otevřené.
+
+[Skutečné předání a ukázky požadavků](live-outputs.md) · [Původní přepis chatu](chat-log.md)
+
+Zdrojová revize prototypu je `ad02acd`. Místní značka `prototype-handoff` ukazuje na předávací revizi `2c4c558`. Obě vznikly přímo v testovací relaci.
+
+[Starší výukový příklad: Shift Desk](earlier-example-cs.md)
