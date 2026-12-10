@@ -91,8 +91,8 @@ Toto rozhodnutí podporuje dvě jasně oddělené úlohy a zabraňuje tomu, aby 
 
 ## Přijatá verze
 
-Projekt: `Jarmark služby`  
-Fáze: `review`  
+Projekt: `Jarmark služby`
+Fáze: `review`
 Rozsah: přijat uživatelem v aktuální revizi.
 
 Zdrojová revize: `ad02acd` (`Accept Jarmark spolu prototype handoff`). Tento commit je místní a nebyl publikován do žádného vzdáleného repozitáře. Kolega může ověřit, že má stejný zdroj, příkazem `git rev-parse --short HEAD`; očekávaný výsledek je `ad02acd`.
