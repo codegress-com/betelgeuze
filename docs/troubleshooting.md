@@ -1,6 +1,6 @@
 # Troubleshoot Betelgeuze
 
-[Home](../README.md) · [Install](install.md) · [First preview](user-guide.md#try-the-sample-preview)
+[Home](../README.md) · [Install](install.md) · [First preview](getting-started.md#try-the-sample-preview)
 
 ## Installation
 
@@ -15,7 +15,7 @@
 
 - **The browser cannot connect.** Keep the terminal running `make demo` or `make run`. Wait for **Ready**, then open the exact local address printed in the terminal. Check the first error if the process has stopped.
 - **A port is already in use.** Stop a preview you already started with **Control+C**, or choose different ports with `make demo WEB_PORT=4178 DB_PORT=8198`. Open the updated web address printed in the terminal.
-- **The sample sign-in fails.** Start the preview with `make demo` and use one of the [sample accounts](user-guide.md#try-the-sample-preview). For `make run`, use an account configured for that project. [Manage reviewer access](../starter/docs/REVIEW-WORKSPACE.md)
+- **The sample sign-in fails.** Start the preview with `make demo` and use one of the [sample accounts](getting-started.md#try-the-sample-preview). For `make run`, use an account configured for that project. [Manage reviewer access](../starter/docs/REVIEW-WORKSPACE.md)
 - **You cannot export feedback.** Sign in as an authorized maintainer. In the demo use the local admin account from the tutorial.
 
 If you're still stuck, [report a problem](../CONTRIBUTING.md). Include which step you were following and the exact error text after removing passwords, customer details, or other private information.
