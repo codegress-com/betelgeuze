@@ -203,3 +203,31 @@ This is the original Czech exchange. It omits intermediate tool progress and abb
 > ```bash
 > git checkout prototype-handoff
 > ```
+
+## 9
+
+**Uživatel · User**
+
+> Zkusil jsem ověření z HANDOFF.md na předávací značce. git rev-parse --short HEAD ukazuje předávací revizi, ne ad02acd, takže podle návodu bych si myslel, že je něco špatně. Uprav prosím návod tak, aby rozlišil kontrolu předávací značky od identifikace zdrojové verze, a ověř ho na aktuálním předání.
+
+**Asistent · Assistant**
+
+> Návod jsem opravil v `HANDOFF.md`.
+>
+> Nyní rozlišuje:
+>
+> - `prototype-handoff` → celý předávací balík, aktuálně `2f2c7af`
+> - `prototype-handoff^` → zdrojová revize prototypu, `ad02acd`
+>
+> Ověření:
+>
+> ```bash
+> git checkout prototype-handoff
+> git rev-parse --short HEAD
+> # 2f2c7af — celý předávací balík
+>
+> git rev-parse --short prototype-handoff^
+> # ad02acd — zdrojová revize prototypu
+> ```
+>
+> Pracovní strom je čistý a `betelgeuze check` prošel.

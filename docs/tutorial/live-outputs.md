@@ -95,7 +95,26 @@ Projekt: `Jarmark služby`
 Fáze: `review`
 Rozsah: přijat uživatelem v aktuální revizi.
 
-Zdrojová revize: `ad02acd` (`Accept Jarmark spolu prototype handoff`). Tento commit je místní a nebyl publikován do žádného vzdáleného repozitáře. Kolega může ověřit, že má stejný zdroj, příkazem `git rev-parse --short HEAD`; očekávaný výsledek je `ad02acd`.
+Předávací značka: `prototype-handoff`. Tato značka označuje celý předávací balík včetně tohoto dokumentu. Zdrojová revize prototypu je její rodič `ad02acd` (`Accept Jarmark spolu prototype handoff`). Obě revize jsou pouze místní a nebyly publikovány do vzdáleného repozitáře.
+
+### Jak ověřit identitu
+
+Po přepnutí na předání:
+
+```sh
+git checkout prototype-handoff
+git rev-parse --short HEAD
+# výsledek je identifikátor celého předávacího balíku
+```
+
+Zdrojovou revizi prototypu ověříte zvlášť:
+
+```sh
+git rev-parse --short prototype-handoff^
+# očekává se ad02acd — identifikátor zdrojové revize prototypu
+```
+
+Je tedy v pořádku, že první příkaz vrátí `2c4c558`, nikoli `ad02acd`. Pro spuštění a kontrolu celého předání používejte značku `prototype-handoff`.
 
 Toto je funkční preview pro ověření toku dobrovolnických směn rodičů. Není to produkční aplikace.
 

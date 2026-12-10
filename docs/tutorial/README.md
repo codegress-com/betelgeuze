@@ -1,4 +1,4 @@
-[Betelgeuze](../../README.md) · [Česky](cs.md) · [Original Czech exchange](chat-log.md)
+[Betelgeuze](../../README.md) · [Česky](cs.md) · [Full English transcript](chat-log-en.md) · [Original Czech exchange](chat-log.md)
 
 # Design the volunteer rota for a school fair
 
@@ -76,7 +76,7 @@ This is the difference between reviewing what a screen says and testing what a s
 
 I invoked `$bgx-review` again, described the two successful sign-ups and the second-browser result, and explicitly accepted the scope of the preview. I asked how a colleague should run it, where to leave feedback, and what was still open.
 
-Betelgeuze produced `HANDOFF.md` and linked the brief, design, FDD, scenarios, and imported feedback. It did not initially identify a source revision, so I asked it to record an exact local revision.
+Betelgeuze produced `HANDOFF.md` and linked the brief, design, FDD, scenarios, and imported feedback. It did not initially identify a source revision, so I asked it to record an exact local revision. I then checked the instructions on the handoff tag and found that they compared two different revisions. The assistant corrected the instructions and checked both identifiers again.
 
 Review those files together before handing them over. Confirm which version you tested and which commands passed. In this example, the package and browser checks for the feedback workspace passed, and the final two sign-ups were exercised separately in the browser. The production build passed with webpack. Turbopack encountered a local process or port restriction, so the two results are recorded separately.
 
@@ -84,6 +84,6 @@ The accepted prototype still has browser-local sign-ups and simulated product ro
 
 [Inspect the actual handoff and requirement excerpts](live-outputs.md) · [See the original Czech exchange](chat-log.md)
 
-The prototype source revision is `ad02acd`. The local tag `prototype-handoff` points to the handoff revision `2c4c558`. Both came from the live session.
+The prototype source revision is `ad02acd`. The local tag `prototype-handoff` points to the handoff revision `2f2c7af`. Both came from the live session.
 
 [Earlier worked example: Shift Desk](earlier-example.md)

@@ -76,7 +76,7 @@ Když hlásíte chybu, popište kroky, konkrétní výsledek a podle čeho pozn�
 
 Znovu jsem spustil `$bgx-review`, popsal výsledek dvou přihlášek i zkoušku v druhém prohlížeči a výslovně přijal rozsah prototypu. Požádal jsem o postup pro kolegu, adresu formuláře připomínek a přehled otevřených rozhodnutí.
 
-Betelgeuze vytvořilo `HANDOFF.md` s odkazy na zadání, návrh, FDD, scénáře a importovanou připomínku. První verze předání neurčovala revizi zdrojů, proto jsem si vyžádal přesnou místní revizi.
+Betelgeuze vytvořilo `HANDOFF.md` s odkazy na zadání, návrh, FDD, scénáře a importovanou připomínku. První verze předání neurčovala revizi zdrojů, proto jsem si vyžádal přesnou místní revizi. Postup jsem následně vyzkoušel na předávací značce a zjistil, že srovnává dvě různé revize. Asistent návod opravil a oba identifikátory znovu ověřil.
 
 Před předáním čtěte tyto výstupy společně. Potvrďte, kterou verzi jste zkoušeli a které příkazy prošly. V této ukázce prošly testy rozhraní pro připomínky a finální dvě přihlášky jsem ověřil samostatnou zkouškou v prohlížeči. Produkční sestavení prošlo s webpackem. U Turbopacku jsme narazili na omezení místního procesu nebo portu, oba výsledky proto zůstávají zaznamenané zvlášť.
 
@@ -84,6 +84,6 @@ Přijatý prototyp stále ukládá přihlášky jen v prohlížeči a simuluje r
 
 [Skutečné předání a ukázky požadavků](live-outputs.md) · [Původní přepis chatu](chat-log.md)
 
-Zdrojová revize prototypu je `ad02acd`. Místní značka `prototype-handoff` ukazuje na předávací revizi `2c4c558`. Obě vznikly přímo v testovací relaci.
+Zdrojová revize prototypu je `ad02acd`. Místní značka `prototype-handoff` ukazuje na předávací revizi `2f2c7af`. Obě vznikly přímo v testovací relaci.
 
 [Starší výukový příklad: Shift Desk](earlier-example-cs.md)
