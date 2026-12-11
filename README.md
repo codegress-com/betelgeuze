@@ -1,21 +1,15 @@
-![Betelgeuze wordmark beside a red-orange star](docs/images/betelgeuze-hero.webp)
+![Betelgeuze wordmark beside a star](docs/images/betelgeuze-hero.webp)
 
 # Betelgeuze
 
-Turn an idea into a prototype people can try and a specification a team can build from. Describe the problem in your own words, choose a design, and use real review notes to improve the prototype and its written requirements together.
+Turn an idea into a clickable prototype and a specification a team can build from. Try a user journey in the browser, collect feedback, and update the preview and specification together.
 
-## Follow the full walkthrough
+**[English documentation](docs/en/README.md) · [Česká dokumentace](docs/cs/README.md)**
 
-**[English](docs/tutorial/workbook.md) · [Česky](docs/tutorial/workbook-cs.md)**
+## Get started
 
-Follow a real session building a volunteer scheduling prototype for a school fair. You'll install Betelgeuze, test a volunteer sign-up and coordinator view, then work through a real review note and handoff. Read the original conversation, see the preview states, and inspect the handoff records.
+1. [Install Betelgeuze](docs/en/install.md).
+2. [Prototype a workshop sign-up](docs/en/tutorial.md).
+3. [Find help with your own work](docs/en/how-to.md).
 
-## Find a specific step
-
-- [Install or update Betelgeuze](docs/install.md)
-- [Try the bundled feedback demo](docs/quickstart.md#try-the-demo)
-- [Set up a private review and invite reviewers](starter/docs/REVIEW-WORKSPACE.md#prepare-a-private-preview)
-- [Fix a setup or preview problem](docs/troubleshooting.md)
-- [Browse workflow, CLI, feedback, and handoff references](docs/README.md)
-
-[Developer documentation](docs/development.md) · [Report an issue](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Reference](docs/en/reference.md) · [Report an issue](CONTRIBUTING.md) · [MIT license](LICENSE)

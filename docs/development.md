@@ -54,3 +54,12 @@ Bump the version in the repository through a PR. Merge to `main`, then open **Ac
 [Trusted publishing on npm](https://docs.npmjs.com/trusted-publishers/)
 
 [Documentation](README.md) · [Contributing](../CONTRIBUTING.md) · [Engineering policy](../policies/engineering.md)
+
+
+## Maintain product documentation
+
+Start with the reader's goal. Use the tutorial for a guided first result, how-to guides for tasks, reference for facts people look up, and explanation for concepts and trade-offs. Keep a direct route from the repository README to each language.
+
+Use matching filenames in `docs/en/` and `docs/cs/`, with a direct language link on each page. Update both pages in the same pull request when behavior changes. Verify command examples against the checkout, identify the terminal or assistant where each command runs, and state what the reader should see. Use relative links for repository pages and descriptive alt text for screenshots. Keep transcripts and detailed examples linked from the relevant page.
+
+See [Diátaxis](https://diataxis.fr/), [GitHub Docs writing practices](https://docs.github.com/en/contributing/writing-for-github-docs/best-practices-for-github-docs), and [GitHub Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
