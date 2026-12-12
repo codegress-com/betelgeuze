@@ -1,12 +1,17 @@
-# Give feedback on Betelgeuze
+# Report issues and share feedback
 
-- [Report a problem](https://github.com/codegress-com/betelgeuze/issues/new?template=bug.yml). Tell us what you tried, what you expected, and what happened.
-- [Suggest an improvement](https://github.com/codegress-com/betelgeuze/issues/new?template=feature.yml). Describe what you want to do and how the change would help.
+Betelgeuze maintainers handle all repository changes and pull requests. Use GitHub Issues to ask a question, report a problem, or propose a change. Check for an existing issue before opening a new one and add relevant information there when it covers the same topic. [Search existing issues](https://github.com/codegress-com/betelgeuze/issues)
 
-We are not accepting external code, documentation, or other pull request contributions at this time. Please use the issue forms to share problems and ideas instead. Remove private information from logs, screenshots, and examples before sharing. For a security concern, follow our [security reporting instructions](SECURITY.md).
+| What you need | What to include |
+| --- | --- |
+| [Ask a question](https://github.com/codegress-com/betelgeuze/issues/new?template=question.yml) | What you are trying to do and where you got stuck |
+| [Report a problem](https://github.com/codegress-com/betelgeuze/issues/new?template=bug.yml) | The command or skill, expected result, actual result, and a synthetic example |
+| [Suggest an improvement](https://github.com/codegress-com/betelgeuze/issues/new?template=feature.yml) | The task and what a better outcome would let you do |
 
-## Maintainers
+Write in English. Share relevant excerpts and remove credentials and personal information. For a security concern, follow the [security reporting instructions](SECURITY.md).
 
-Start from the latest `main` on a topic branch. Write documentation, commits, and pull requests in English. Run `make verify` and describe the coverage for affected platforms and product journeys. Update the user guide when behavior changes.
+## Maintainer workflow
 
-Open a pull request into `main`. Resolve review conversations and require the **verify** check to pass before squash-merging. Repository administrators manage branch protection.
+Start from `main` on a topic branch and open a pull request. Run `make verify`. Record the commands, environments, and scenarios covered. When behavior changes, update the affected guides and link them in the pull request. Resolve review conversations and wait for the **verify** check before squash-merging.
+
+[Development and release process](docs/development.md) · [Engineering policy](policies/engineering.md)
