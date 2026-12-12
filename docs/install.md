@@ -10,11 +10,7 @@ Use Terminal from Spotlight on macOS, or open a terminal from the application me
 
 Install [Node.js 22.x](https://nodejs.org/en/download), including npm, [Python 3.9 or newer](https://www.python.org/downloads/), [Git](https://git-scm.com/install/), and Make. If you already have Node.js, run `node --version`. The output should start with `v22.`. If `make --version` reports a missing command, ask your assistant to help install Make for your operating system.
 
-You can also paste this into a local coding assistant, such as Codex or Claude Code:
-
-> Help me install Betelgeuze and connect it to this assistant. Follow the [Betelgeuze installation guide](https://github.com/codegress-com/betelgeuze/blob/main/docs/install.md). Check my computer first and explain any missing prerequisites one step at a time. Once the skills are visible, help me open the local sample preview.
-
-If your assistant lacks access to the private repository, follow this page directly or ask it to open a local copy of `docs/install.md`.
+Copy a ready-to-use installation prompt in [English](en/install.md#install-with-a-coding-assistant) or [Czech](cs/install.md#instalace-pomocí-asistenta).
 
 ## 2. Install Betelgeuze
 

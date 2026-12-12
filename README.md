@@ -8,7 +8,7 @@ Turn an idea into a clickable prototype and a specification a team can build fro
 
 ## Get started
 
-1. [Install Betelgeuze](docs/en/install.md).
+1. [Install Betelgeuze](docs/en/install.md) from a terminal or [copy an installation prompt](docs/en/install.md#install-with-a-coding-assistant).
 2. [Prototype a workshop sign-up](docs/en/tutorial.md).
 3. [Find help with your own work](docs/en/how-to.md).
 

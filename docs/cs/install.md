@@ -2,6 +2,28 @@
 
 # Nainstalujte Betelgeuze
 
+## Instalace pomocí asistenta
+
+Otevřete místní relaci v Codexu, Claude Code nebo jiném asistentovi, který umí na vašem počítači spouštět příkazy. Zkopírujte celý blok a vložte ho do chatu asistenta.
+
+```text
+Nainstaluj Betelgeuze na tento počítač a připoj ho k tomuto asistentovi. Zkontroluj
+operační systém, Node.js 22.x, npm, Python 3.9+, Git a Make. Pro prototyp použij macOS,
+Linux nebo WSL. Řekni mi, pokud některý krok musím provést sám.
+
+Spusť npm install --global @codegress/betelgeuze@latest. Když npm není k dispozici a mám
+oficiální kopii repozitáře, použij její spouštěč bin/betelgeuze. Spusť betelgeuze
+install-skills s cestou ke složce, kterou asistent čte: ~/.agents/skills pro Codex nebo
+~/.claude/skills pro Claude Code. U jiného asistenta nejdřív ověř, zda čte SKILL.md.
+Pokud ano, použij jeho nastavenou složku pro dovednosti.
+
+Ověř betelgeuze --version a betelgeuze --help. Napiš mi verzi, složku s dovednostmi a
+postup, jak asistenta restartovat a najít bgx-start. Po instalaci skonči. Moje projekty
+neměň.
+```
+
+Pokud asistent nemůže spouštět místní příkazy nebo instalaci nedokončí, použijte níže uvedený postup pro terminál.
+
 ## Než začnete
 
 Pro spuštění prototypu použijte macOS nebo Linux, na Windows tedy [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Nainstalujte [Node.js](https://nodejs.org/en/download) 22.x s npm, [Python](https://www.python.org/downloads/) 3.9 nebo novější, [Git](https://git-scm.com/install/) a Make. Na stránce Node.js vyberte řadu 22.x.
