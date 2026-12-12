@@ -2,6 +2,8 @@
 
 # CLI reference
 
+[English product reference](en/reference.md) · [Česká reference](cs/reference.md)
+
 Run `betelgeuze --help` or `betelgeuze COMMAND --help` for the installed version's options. The CLI uses the starter and skills in the checkout that supplied its `bin/` directory.
 
 ## Set up a workspace
