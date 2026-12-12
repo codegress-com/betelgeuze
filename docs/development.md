@@ -2,6 +2,8 @@
 
 # Develop Betelgeuze
 
+Maintainer reference for `@vhrcgcom`. Use the [feedback guide](../CONTRIBUTING.md) to report an issue or suggest a change.
+
 Betelgeuze has three entry points. The CLI creates and tracks projects. The coding-agent skills guide work inside them. The generated starter serves the product preview and stores review notes in PocketBase.
 
 ## Repository layout
@@ -34,7 +36,7 @@ Use `npm pack` to inspect and test the distribution. npm omits `.gitignore` from
 
 `make security-check` runs the npm advisory audit. `make license-check` inspects npm lockfile metadata, including optional and development packages, and flags terms outside the allowlist. Add `LICENSE_FLAGS=--all` to see the full inventory. Review flagged npm packages before redistribution. These commands do not inventory the native PocketBase binary or the browser runtime. PocketBase releases and maintenance information are published on its [upstream repository](https://ganigeorgiev.com/pocketbase/pocketbase).
 
-For CI changes, pin GitHub Actions to commits and leave checkout credentials disabled. Follow the [contribution workflow](../CONTRIBUTING.md) and document skipped checks or operating limits in the PR.
+For CI changes, pin GitHub Actions to commits and leave checkout credentials disabled. Document skipped checks or operating limits in the pull request.
 
 ## Publish to npm
 
@@ -49,7 +51,7 @@ The workflow uses npm trusted publishing with GitHub OIDC. Configure its trusted
 
 [Trusted publishing on npm](https://docs.npmjs.com/trusted-publishers/)
 
-[Documentation](README.md) · [Contributing](../CONTRIBUTING.md) · [Engineering policy](../policies/engineering.md)
+[Documentation](README.md) · [Feedback](../CONTRIBUTING.md) · [Engineering policy](../policies/engineering.md)
 
 
 ## Maintain product documentation
