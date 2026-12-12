@@ -40,14 +40,15 @@ For CI changes, pin GitHub Actions to commits and leave checkout credentials dis
 
 ## Publish to npm
 
-This process publishes `@codegress/betelgeuze` to npm. Only files included in the npm archive are distributed. The current line is an alpha release: versions use the `-alfa` suffix and are published under the `alfa` dist-tag. Install it with `npm install --global @codegress/betelgeuze@alfa`. The `latest` tag remains independent of alpha releases.
+This process publishes `@codegress/betelgeuze` to npm. Only files included in the npm archive are distributed. The current line is an alpha release: versions use the `-alfa` suffix and are published under the `alfa` dist-tag. During alpha testing, both `alfa` and `latest` point to the current alpha. Install it with `npm install --global @codegress/betelgeuze@alfa`.
 
 1. Update `package.json` to a new, unpublished alpha version through a pull request. The CLI reads its version from that file.
 2. Verify the repository, inspect `npm pack --dry-run --ignore-scripts`, and merge the pull request to `main`.
-3. Open **Actions → Publish npm package → Run workflow** and select `main`. With **publish** unchecked the workflow verifies the package without publishing. Set **publish** to publish after verification.
-4. Check the version and `alfa` tag on npm and verify the installed CLI reports the same version. Never reuse an already published version.
+3. Open **Actions → Publish npm package → Run workflow** and select `main`. Leave **publish** unchecked to verify without publishing; select **diagnose** to test the OIDC exchange without publishing. The automatic publishing path is currently blocked by the npm OIDC issue described below.
+4. Until OIDC works, check out the verified `main` commit and publish from an authorized npm account with `npm publish --access public --ignore-scripts --tag alfa`. Complete npm's browser-based verification when prompted.
+5. After the new version is available, set `latest` explicitly with `npm dist-tag add @codegress/betelgeuze@<version> latest`. Verify that both `alfa` and `latest` point to the new version and that the installed CLI reports that version. Never reuse an already published version.
 
-The workflow uses npm trusted publishing with GitHub OIDC. Configure its trusted publisher with organization `codegress-com`, repository `betelgeuze`, and workflow filename `publish-npm.yml`; leave the environment field empty. A future stable release must deliberately change both the package `publishConfig.tag` and workflow tag from `alfa` to the intended stable tag.
+The workflow uses npm trusted publishing with GitHub OIDC. Its publisher is configured with organization `codegress-com`, repository `betelgeuze`, and workflow filename `publish-npm.yml`; the environment is empty. The OIDC diagnostic currently reports `OIDC token exchange error - package not found` despite the matching configuration. This repository uses GitHub's immutable OIDC subject format, which matches an [open npm issue](https://github.com/npm/cli/issues/9969). Treat that as a possible upstream cause, not a confirmed fix. Re-run the diagnostic before relying on automatic publication. A future stable release must deliberately update the package `publishConfig.tag`, workflow tag, and release instructions.
 
 [Trusted publishing on npm](https://docs.npmjs.com/trusted-publishers/)
 
