@@ -17,7 +17,7 @@ Open Terminal on macOS or Linux. On Windows, use an Ubuntu terminal in WSL for t
 In the terminal, install Betelgeuze and check its help:
 
 ```sh
-npm install --global @codegress/betelgeuze@latest
+npm install --global @codegress/betelgeuze@alfa
 betelgeuze --help
 ```
 

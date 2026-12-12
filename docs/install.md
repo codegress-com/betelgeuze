@@ -17,7 +17,7 @@ Copy a ready-to-use installation prompt in [English](en/install.md#install-with-
 In the terminal, paste this command and press **Enter**.
 
 ```sh
-npm install --global @codegress/betelgeuze@latest
+npm install --global @codegress/betelgeuze@alfa
 ```
 
 Open a new terminal and run `betelgeuze --help`. Expect a list of commands, including `init`, `install-skills`, and `status`. If it fails, see [installation troubleshooting](troubleshooting.md#installation).

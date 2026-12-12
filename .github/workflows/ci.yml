@@ -36,4 +36,4 @@ jobs:
       - name: Audit npm dependencies
         run: make security-check
       - name: Preview the npm publication
-        run: npm publish --dry-run --access public --ignore-scripts
+        run: npm publish --dry-run --access public --ignore-scripts --tag alfa

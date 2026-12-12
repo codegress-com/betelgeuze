@@ -9,7 +9,8 @@ from .project import MARKER, PHASES, check_traceability, find_project, init_proj
 
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(prog="betelgeuze", description="Design, build, and refine interactive prototypes.")
-    root.add_argument("--version", action="version", version="betelgeuze 0.1.0")
+    package = json.loads((Path(__file__).resolve().parents[1] / "package.json").read_text(encoding="utf-8"))
+    root.add_argument("--version", action="version", version=f"betelgeuze {package['version']}")
     commands = root.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="Scaffold a new prototype directory")
     init.add_argument("destination", type=Path)

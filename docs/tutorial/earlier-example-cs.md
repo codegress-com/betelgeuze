@@ -15,7 +15,7 @@ Na macOS a Linuxu otevřete Terminál. Ve Windows použijte terminál Ubuntu v [
 **V terminálu** spusťte instalaci a ověřte, že příkaz funguje.
 
 ```sh
-npm install --global @codegress/betelgeuze@latest
+npm install --global @codegress/betelgeuze@alfa
 betelgeuze --help
 ```
 

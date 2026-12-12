@@ -17,7 +17,7 @@ Na macOS nebo Linuxu otevřete Terminál, ve Windows použijte pro náhled termi
 V terminálu spusťte instalaci a ověřte, že se zobrazí nápověda:
 
 ```sh
-npm install --global @codegress/betelgeuze@latest
+npm install --global @codegress/betelgeuze@alfa
 betelgeuze --help
 ```
 
