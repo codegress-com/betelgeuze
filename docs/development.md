@@ -22,9 +22,9 @@ The CLI uses Python's standard library. The template pins npm dependencies and t
 
 ## Package installation
 
-The repository root is an npm package containing the Python CLI, skills, policies and starter. Install a release branch directly with `npm install --global github:codegress-com/betelgeuze`. The command still requires Python 3.9 or later. No npm registry release is required for this GitHub installation. Git must be authenticated for access to the private repository.
+The repository root is an npm package containing the Python CLI, skills, policies and starter. Install a release branch directly with `npm install --global github:codegress-com/betelgeuze`. The command still requires Python 3.9 or later. No npm registry release is required for this GitHub installation. Git must be authenticated if the repository is private.
 
-With pnpm, use `pnpm add --global github:codegress-com/betelgeuze`. Yarn Classic can use `yarn global add git+https://github.com/codegress-com/betelgeuze.git`. Ensure the package manager's global executable directory is on your PATH. Bun can install a locally packed npm archive; its direct GitHub archive download did not have access to the private repository when tested.
+With pnpm, use `pnpm add --global github:codegress-com/betelgeuze`. Yarn Classic can use `yarn global add git+https://github.com/codegress-com/betelgeuze.git`. Ensure the package manager's global executable directory is on your PATH. Bun can install a locally packed npm archive; its direct GitHub archive download did not have access while the repository was private when tested.
 
 Use `npm pack` to inspect and test the distribution. npm omits `.gitignore` from packages, so `starter/gitignore.template` must match `starter/.gitignore`; project initialization restores the file from the template when needed. Test a packed installation with a temporary npm prefix and initialize a project outside the repository. Publishing a registry release additionally requires ownership of the npm scope.
 
@@ -38,18 +38,14 @@ For CI changes, pin GitHub Actions to commits and leave checkout credentials dis
 
 ## Publish to npm
 
-This process publishes `@codegress/betelgeuze` to the public npm registry. The GitHub repository is private. Only files included in the npm archive are distributed.
+This process publishes `@codegress/betelgeuze` to npm. Only files included in the npm archive are distributed. The current line is an alpha release: versions use the `-alfa` suffix and are published under the `alfa` dist-tag. Install it with `npm install --global @codegress/betelgeuze@alfa`. The `latest` tag remains independent of alpha releases.
 
-### First release
+1. Update `package.json` to a new, unpublished alpha version through a pull request. The CLI reads its version from that file.
+2. Verify the repository, inspect `npm pack --dry-run --ignore-scripts`, and merge the pull request to `main`.
+3. Open **Actions → Publish npm package → Run workflow** and select `main`. With **publish** unchecked the workflow verifies the package without publishing. Set **publish** to publish after verification.
+4. Check the version and `alfa` tag on npm and verify the installed CLI reports the same version. Never reuse an already published version.
 
-1. Sign in with an npm account that can publish under `@codegress` and has two-factor authentication enabled. Run `npm login --registry https://registry.npmjs.org/` from the workstation.
-2. Check out the exact version on `main`. Run the repository checks and `npm pack --dry-run --ignore-scripts`. Review the archive contents before the first publication.
-3. Publish the initial version with `npm publish --access public --ignore-scripts`. This creates the package settings where you can configure a trusted publisher.
-4. In the npm package settings under **Trusted publishing**, add GitHub Actions. Use organization `codegress-com`, repository `betelgeuze`, and workflow filename `publish-npm.yml`. Leave the environment field empty and allow direct publishing with `npm publish`.
-
-### Later releases
-
-Bump the version in the repository through a PR. Merge to `main`, then open **Actions → Publish npm package → Run workflow** and select `main`. With **publish** unchecked the workflow only runs verification and previews the publication. Check **publish** to publish the version after those checks pass. The workflow authenticates with npm through GitHub OIDC. Provenance attestations require a public source repository.
+The workflow uses npm trusted publishing with GitHub OIDC. Configure its trusted publisher with organization `codegress-com`, repository `betelgeuze`, and workflow filename `publish-npm.yml`; leave the environment field empty. A future stable release must deliberately change both the package `publishConfig.tag` and workflow tag from `alfa` to the intended stable tag.
 
 [Trusted publishing on npm](https://docs.npmjs.com/trusted-publishers/)
 

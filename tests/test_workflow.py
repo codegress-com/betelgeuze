@@ -91,6 +91,12 @@ class WorkflowTests(unittest.TestCase):
             cwd=self.root, text=True, capture_output=True, check=True,
         )
         installed_cli = prefix / "bin" / "betelgeuze"
+        version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
+        self.assertEqual(self.run_cli("--version"), f"betelgeuze {version}")
+        installed_version = subprocess.run(
+            [str(installed_cli), "--version"], cwd=self.root, text=True, capture_output=True, check=True,
+        )
+        self.assertEqual(installed_version.stdout.strip(), f"betelgeuze {version}")
         packaged_project = self.root / "packaged project"
         subprocess.run(
             [str(installed_cli), "init", str(packaged_project), "--name", "Packaged"],

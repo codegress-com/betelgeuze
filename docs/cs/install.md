@@ -11,7 +11,7 @@ Nainstaluj Betelgeuze na tento počítač a připoj ho k tomuto asistentovi. Zko
 operační systém, Node.js 22.x, npm, Python 3.9+, Git a Make. Pro prototyp použij macOS,
 Linux nebo WSL. Řekni mi, pokud některý krok musím provést sám.
 
-Spusť npm install --global @codegress/betelgeuze@latest. Když npm není k dispozici a mám
+Spusť npm install --global @codegress/betelgeuze@alfa. Když npm není k dispozici a mám
 oficiální kopii repozitáře, použij její spouštěč bin/betelgeuze. Spusť betelgeuze
 install-skills s cestou ke složce, kterou asistent čte: ~/.agents/skills pro Codex nebo
 ~/.claude/skills pro Claude Code. U jiného asistenta nejdřív ověř, zda čte SKILL.md.
@@ -32,7 +32,7 @@ Na macOS a Linuxu otevřete Terminál, ve Windows PowerShell, nebo terminál Lin
 
 ## Instalace přes npm
 
-1. V terminálu spusťte `npm install --global @codegress/betelgeuze@latest`. V novém terminálu spusťte `betelgeuze --help` a hledejte příkazy `init` a `install-skills`.
+1. V terminálu spusťte `npm install --global @codegress/betelgeuze@alfa`. V novém terminálu spusťte `betelgeuze --help` a hledejte příkazy `init` a `install-skills`.
 2. Dovednosti přidejte příkazem pro svého asistenta:
 
    - Codex: `betelgeuze install-skills "$HOME/.agents/skills"`

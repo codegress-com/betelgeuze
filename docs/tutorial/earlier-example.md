@@ -15,7 +15,7 @@ Open Terminal on macOS or Linux. On Windows, use an Ubuntu terminal in [WSL](htt
 **In the terminal**, run the installer and check that the command works.
 
 ```sh
-npm install --global @codegress/betelgeuze@latest
+npm install --global @codegress/betelgeuze@alfa
 betelgeuze --help
 ```
 

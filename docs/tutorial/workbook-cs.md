@@ -15,7 +15,7 @@ Všechny kroky vycházejí z jednoho skutečného běhu s fiktivní akcí. Česk
 ## 1. Instalace a první spuštění
 
 1. Připravte Node.js 22, Python 3.9 nebo novější, Git a Make podle [instalace](../install.md). Ve Windows pro tento postup otevřete terminál Ubuntu ve WSL. Návod uvádí i instalaci bez npm.
-2. V terminálu spusťte `npm install --global @codegress/betelgeuze@latest` a pak `betelgeuze --help`. V živém běhu jsme použili místní zdroj repozitáře a izolovanou instalaci dovedností.
+2. V terminálu spusťte `npm install --global @codegress/betelgeuze@alfa` a pak `betelgeuze --help`. V živém běhu jsme použili místní zdroj repozitáře a izolovanou instalaci dovedností.
 3. Pro Codex nainstalujte dovednosti příkazem `betelgeuze install-skills "$HOME/.agents/skills"`. Pro Claude Code použijte `betelgeuze install-skills "$HOME/.claude/skills"`. Pak asistenta znovu otevřete.
 4. Vytvořte prázdnou pracovní složku pro nápad a otevřete v ní asistenta. Do chatu zadejte `$bgx-start` (nebo vyberte dovednost). Až nástroj vytvoří adresář `prototype`, místní server a kontroly spouštějte z této vnitřní složky.
 

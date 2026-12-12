@@ -11,7 +11,7 @@ Install Betelgeuze on this computer and connect it to this coding assistant. Che
 operating system, Node.js 22.x, npm, Python 3.9+, Git, and Make. Use macOS, Linux, or
 WSL for the prototype. Tell me if I need to complete a prerequisite step myself.
 
-Run npm install --global @codegress/betelgeuze@latest. If npm is unavailable and I have
+Run npm install --global @codegress/betelgeuze@alfa. If npm is unavailable and I have
 the official checkout, use its bin/betelgeuze launcher. Install the skills with
 betelgeuze install-skills in the directory this assistant reads: ~/.agents/skills for
 Codex or ~/.claude/skills for Claude Code. For another assistant, first check whether it
@@ -32,7 +32,7 @@ Open Terminal on macOS or Linux, PowerShell on Windows, or your Linux terminal i
 
 ## Install with npm
 
-1. Run `npm install --global @codegress/betelgeuze@latest` in your terminal. In a new terminal, run `betelgeuze --help` and look for `init` and `install-skills`.
+1. Run `npm install --global @codegress/betelgeuze@alfa` in your terminal. In a new terminal, run `betelgeuze --help` and look for `init` and `install-skills`.
 2. Run one of these commands to install the skills for your assistant:
 
    - Codex: `betelgeuze install-skills "$HOME/.agents/skills"`

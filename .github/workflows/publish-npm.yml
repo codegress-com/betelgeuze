@@ -36,5 +36,7 @@ jobs:
           node-version: "24"
           registry-url: "https://registry.npmjs.org/"
           package-manager-cache: false
+      - name: Install npm with trusted publishing and dist-tag support
+        run: npm install --global npm@11.21.0
       - name: Publish with npm trusted publishing
-        run: npm publish --access public --ignore-scripts --provenance=false
+        run: npm publish --access public --ignore-scripts --tag alfa

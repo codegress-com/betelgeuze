@@ -15,7 +15,7 @@ This is one live exercise for a fictional fair. The interface in the screenshots
 ## 1. Install and open a work folder
 
 1. Set up Node.js 22, Python 3.9 or later, Git, and Make using the [installation guide](../install.md). On Windows follow this walkthrough from the Ubuntu terminal in WSL. The guide also includes an installation without npm.
-2. In your terminal run `npm install --global @codegress/betelgeuze@latest` and `betelgeuze --help`. The recorded trial used the repository source and installed its skills to an isolated local location.
+2. In your terminal run `npm install --global @codegress/betelgeuze@alfa` and `betelgeuze --help`. The recorded trial used the repository source and installed its skills to an isolated local location.
 3. For Codex run `betelgeuze install-skills "$HOME/.agents/skills"`. For Claude Code run `betelgeuze install-skills "$HOME/.claude/skills"`. Reopen the assistant after installing its skills.
 4. Open an empty work folder in the assistant. Enter `$bgx-start` in chat, or use the skill picker. Once it creates a `prototype` subfolder, run shell startup and verification commands from inside that subfolder.
 
